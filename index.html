@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aaron Pena</title>
-  <meta property="og:title" content="Aaron Pena â€” East Oakland raised">
+  <meta property="og:title" content="Aaron Pena — East Oakland raised">
   <meta property="og:description" content="Engineering intern, creator, and curious mind. An Oakland notebook: the Town, the teams, the GOATs.">
   <meta property="og:image" content="https://ap82hunnitt.github.io/oakland.jpg">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ap82hunnitt.github.io/">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Aaron Pena â€” East Oakland raised">
+  <meta name="twitter:title" content="Aaron Pena — East Oakland raised">
   <meta name="twitter:description" content="An Oakland notebook: the Town, the teams, the GOATs. Type 82.">
   <meta name="twitter:image" content="https://ap82hunnitt.github.io/oakland.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -398,7 +398,7 @@
     .slide > #sprayCanvas { position:absolute; inset:0; z-index:2; pointer-events:none; }
     .slide.spraying > #sprayCanvas { pointer-events:auto; }
     body.spraymode { cursor:crosshair; }
-    .spray-ui { position:absolute; left:50%; bottom:30px; transform:translateX(-50%); z-index:3;
+    .spray-ui { position:absolute; left:50%; top:22px; transform:translateX(-50%); z-index:3;
       display:flex; gap:10px; align-items:center; flex-wrap:wrap; justify-content:center; }
     .spray-btn { font-family:'Permanent Marker', cursive; font-size:15px; letter-spacing:1px;
       padding:8px 18px; border:2px solid #33302b; color:#33302b; background:rgba(250,246,236,.9);
@@ -433,16 +433,27 @@
     .stamps svg { width:64px; height:64px; }
 
     /* ===== interactive Oakland map slide ===== */
-    .map-wrap { position:relative; width:100%; max-width:1050px; }
+    .map-slide { display:flex; flex-direction:column; align-items:center; width:100%;
+      max-width:1150px; position:relative; }
+    .map-head { text-align:center; margin-bottom:6px; }
+    .map-head h2 { font-size:clamp(28px, 4vw, 44px); margin:0; }
+    .map-head .sub { margin-top:4px; color:var(--accent); font-style:italic; }
+    .map-wrap { position:relative; width:100%; }
     .map-svg { width:100%; height:auto; display:block; }
+    .map-legend { display:flex; gap:22px; justify-content:center; flex-wrap:wrap; margin-top:10px;
+      font-family:'Caveat', cursive; font-size:18px; color:#33302b; opacity:.8; }
+    .map-legend span { display:flex; align-items:center; gap:7px; }
+    .map-legend i { width:14px; height:14px; border-radius:50%; display:inline-block; }
     .map-pin { cursor:pointer; }
     .map-pin .pin-dot { fill:var(--accent); stroke:#faf6ec; stroke-width:2.5; }
     .map-pin .pin-ring { fill:none; stroke:var(--accent); stroke-width:2; opacity:.6; animation:pinPulse 2.2s ease-out infinite; }
-    .map-pin .pin-label { font-family:'Caveat', cursive; font-size:21px; fill:#33302b; paint-order:stroke; stroke:#faf6ec; stroke-width:4px; }
+    .map-pin .pin-label { font-family:'Caveat', cursive; font-size:22px; fill:#33302b; paint-order:stroke; stroke:#faf6ec; stroke-width:4px; }
     .map-pin:hover .pin-dot { fill:#1d4ed8; }
+    .map-pin:hover .pin-label { fill:#1d4ed8; }
     .map-pin.home .pin-dot { fill:#b45309; }
     .map-pin.home .pin-ring { stroke:#b45309; }
-    @keyframes pinPulse { 0%{r:9; opacity:.7} 100%{r:22; opacity:0} }
+    .map-pin.home .pin-label { fill:#92400e; font-weight:600; }
+    @keyframes pinPulse { 0%{r:9; opacity:.7} 100%{r:24; opacity:0} }
     .map-popup { position:absolute; z-index:5; width:270px; background:#fff; padding:12px 12px 16px;
       border-radius:3px; box-shadow:0 8px 24px rgba(80,60,30,.4); transform:rotate(-1.5deg);
       display:none; animation:popIn .25s ease; }
@@ -501,7 +512,7 @@
     <div class="content reveal">
       <h1>Hey, I'm Aaron.</h1>
       <p class="typed"><span id="typed-text"></span><span class="caret"></span></p>
-      <p>Engineering intern, creator, and curious mind â€” here are some of my interests.</p>
+      <p>Engineering intern, creator, and curious mind — here are some of my interests.</p>
       <div class="tap">Tap to turn the page</div>
       <div class="swipe-hint">or swipe &larr; &rarr;</div>
     </div>
@@ -580,16 +591,16 @@
       <div class="text">
         <h2>About Me</h2>
         <p class="blurb">
-          I'm Aaron â€” an engineering intern with a curiosity to explore other things as I go.
+          I'm Aaron — an engineering intern with a curiosity to explore other things as I go.
           I like discovering new things about myself and pushing myself to open new doors. 
           Picking a major isn't the easiest thing for me, but I love that everything interests me.
         </p>
         <p class="blurb">
-          I'm from Oakland, California, and I'm Mexican American â€” where I come from is a big
+          I'm from Oakland, California, and I'm Mexican American — where I come from is a big
           part of who I am and how I see the world. Outside of that, you'll usually find me
           watching football or fights, or with headphones on. 
         </p>
-        <p class="closer">Currently: Engineering intern Â· Learning the craft Â· East Oakland, CA â€” Eastside raised</p>
+        <p class="closer">Currently: Engineering intern Â· Learning the craft Â· East Oakland, CA — Eastside raised</p>
       </div>
     </div>
       </div>
@@ -597,7 +608,7 @@
     <div class="face back" aria-hidden="true"></div>
   </section>
 
-  <!-- slide 3: roots â€” East Oakland -->
+  <!-- slide 3: roots — East Oakland -->
   <section class="page" data-bg="oakland">
     <div class="face front">
       <div class="slide">
@@ -818,11 +829,11 @@
       <div class="photo"><img src="oakland.jpg" alt="East Oakland" loading="lazy"></div>
       <div class="text">
         <h2>East Oakland</h2>
-        <p class="sub">Where I'm from â€” and a big part of who I am</p>
+        <p class="sub">Where I'm from — and a big part of who I am</p>
         <p class="blurb">
           I grew up in East Oakland as a Mexican American kid, and that shapes
           everything about how I move through the world. It's a place that taught
-          me to stay observant of the people around me â€” how to read a room,
+          me to stay observant of the people around me — how to read a room,
           work for what I want, and never to forget where I started. The city is
           overrun by crime and violence, and it isn't exactly an ideal vacation spot.
         </p>
@@ -869,8 +880,8 @@
         </g>
       </svg>
     </div>
-    <div class="bio reveal" style="flex-direction:column; align-items:center;">
-      <div class="text" style="text-align:center; min-width:auto;">
+    <div class="map-slide reveal">
+      <div class="map-head">
         <h2>The Town, Mapped</h2>
         <p class="sub">every spot that matters — tap a pin</p>
       </div>
@@ -886,11 +897,26 @@
           <!-- estuary + alameda water -->
           <path d="M300 596 Q360 570 430 578 Q520 586 590 570 Q660 554 700 566 Q740 578 780 596 L780 700 L300 700 Z" fill="#bcd9e8"/>
           <path d="M380 640 Q470 622 560 636 Q650 650 700 640 L700 700 L380 700 Z" fill="#bcd9e8"/>
-          <!-- water hatch lines -->
+          <!-- water texture: waves + sailboat + bay bridge -->
           <g stroke="#7fb3cc" stroke-width="1.5" opacity=".5">
             <path d="M60 80 q20 -6 40 0 M40 160 q20 -6 40 0 M70 240 q20 -6 40 0 M50 320 q20 -6 40 0 M80 400 q20 -6 40 0 M60 480 q20 -6 40 0 M120 560 q20 -6 40 0 M180 620 q20 -6 40 0"/>
             <path d="M420 660 q20 -6 40 0 M520 672 q20 -6 40 0 M600 656 q20 -6 40 0"/>
+            <path d="M100 120 q20 -6 40 0 M140 200 q20 -6 40 0 M90 290 q20 -6 40 0 M110 370 q20 -6 40 0 M95 450 q20 -6 40 0 M130 520 q20 -6 40 0"/>
           </g>
+          <!-- sailboat on the bay -->
+          <g transform="translate(120,300)" opacity=".85">
+            <path d="M0 0 L0 -22 L14 0 Z" fill="#faf6ec" stroke="#33302b" stroke-width="1.5"/>
+            <path d="M0 -22 L0 0 L-11 0 Z" fill="#f0b429" stroke="#33302b" stroke-width="1.5"/>
+            <path d="M-16 2 L16 2 L12 6 L-12 6 Z" fill="#33302b"/>
+            <path d="M0 6 q3 4 0 8 M0 6 q-3 4 0 8" stroke="#7fb3cc" stroke-width="1.5" fill="none"/>
+          </g>
+          <!-- bay bridge to SF -->
+          <g stroke="#5b8fa8" stroke-width="3" fill="none" opacity=".8">
+            <path d="M0 340 L120 336"/>
+            <path d="M120 336 L120 348 M150 336 L150 348 M180 336 L180 348"/>
+            <path d="M120 348 Q150 342 180 348 M150 348 Q180 342 210 348" stroke-width="1.5"/>
+          </g>
+          <text x="30" y="325" font-family="Caveat, cursive" font-size="16" fill="#5b8fa8">Bay Bridge</text>
           <!-- oakland landmass -->
           <path d="M262 0 Q258 60 268 120 Q280 190 258 250 Q240 300 262 350 Q280 400 262 450 Q250 500 268 540 Q282 575 300 596 Q360 570 430 578 Q520 586 590 570 Q660 554 700 566 Q740 578 780 596 Q820 610 850 620 Q880 600 900 560 Q920 510 910 450 Q900 380 915 300 Q925 200 900 120 Q880 60 820 50 Q740 30 650 40 Q560 25 470 35 Q380 20 320 30 Q280 20 262 0 Z"
                 fill="#f5eeda" stroke="#33302b" stroke-width="3" stroke-linejoin="round"/>
@@ -929,6 +955,16 @@
           <text x="330" y="70" font-family="Caveat, cursive" font-size="19" fill="#33302b" opacity=".5">to Berkeley</text>
           <text x="840" y="640" font-family="Caveat, cursive" font-size="19" fill="#33302b" opacity=".5">to San Leandro</text>
           <text x="760" y="690" font-family="Permanent Marker, cursive" font-size="40" fill="#33302b" opacity=".85" transform="rotate(-2 760 690)">OAKLAND</text>
+          <!-- street labels -->
+          <text x="560" y="445" font-family="Caveat, cursive" font-size="15" fill="#33302b" opacity=".55" transform="rotate(18 560 445)">International Blvd</text>
+          <text x="330" y="470" font-family="Caveat, cursive" font-size="15" fill="#c0392b" opacity=".6" transform="rotate(38 330 470)">I-880</text>
+          <text x="560" y="240" font-family="Caveat, cursive" font-size="15" fill="#c0392b" opacity=".6" transform="rotate(42 560 240)">I-580</text>
+          <text x="415" y="200" font-family="Caveat, cursive" font-size="15" fill="#c0392b" opacity=".6" transform="rotate(-88 415 200)">I-980</text>
+          <text x="530" y="490" font-family="Caveat, cursive" font-size="14" fill="#1d4ed8" opacity=".7" transform="rotate(24 530 490)">BART</text>
+          <!-- "you are here" style home burst on the Eastside -->
+          <g transform="translate(770,490)" opacity=".9">
+            <path d="M0 -26 L6 -8 L25 -8 L10 4 L15 22 L0 11 L-15 22 L-10 4 L-25 -8 L-6 -8 Z" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="4 3"/>
+          </g>
           <!-- pins injected by JS -->
           <g id="mapPins"></g>
         </svg>
@@ -938,6 +974,12 @@
           <h3 id="mapTitle"></h3>
           <p id="mapText"></p>
         </div>
+      </div>
+      <div class="map-legend">
+        <span><i style="background:var(--accent)"></i> landmark</span>
+        <span><i style="background:#b45309"></i> home</span>
+        <span><i style="background:#c0392b; border-radius:2px; height:3px; width:18px;"></i> freeway</span>
+        <span><i style="background:#1d4ed8; border-radius:2px; height:3px; width:18px;"></i> BART</span>
       </div>
       <div class="map-progress" id="mapProgress"></div>
     </div>
@@ -977,7 +1019,7 @@
     </div>
     <div class="reveal">
       <h2>Sports</h2>
-      <p>Some of my favorite athletes â€” widely regarded as the best in the world, and they symbolize what it means to be great.</p>
+      <p>Some of my favorite athletes — widely regarded as the best in the world, and they symbolize what it means to be great.</p>
     </div>
       </div>
     </div>
@@ -1084,16 +1126,16 @@
       </div>
       <div class="text">
         <h2>Town Teams</h2>
-        <p class="sub">Golden State Warriors Â· Las Vegas Raiders â€” both of them still Oakland to me</p>
+        <p class="sub">Golden State Warriors Â· Las Vegas Raiders — both of them still Oakland to me</p>
         <p class="blurb">
-          I came up watching Steph Curry rewrite basketball from Oracle Arena â€” the whole
+          I came up watching Steph Curry rewrite basketball from Oracle Arena — the whole
           building in Oakland shaking every time he pulled up from the logo. Four rings,
           five straight Finals, and the entire Bay rocking blue and gold. They play in
           San Francisco now, but everybody knows where the dynasty was built.
         </p>
         <p class="blurb">
           Then there's the silver and black. The Raiders are Oakland's identity in a
-          uniform â€” the misfits, the bad guys, Just Win Baby. Al Davis moved them away
+          uniform — the misfits, the bad guys, Just Win Baby. Al Davis moved them away
           twice, but the Town never gave the team back. You still see the shield on every
           other corner, and the Black Hole never really left.
         </p>
@@ -1288,13 +1330,13 @@
         <p class="sub"><span class="count" data-count="8">8</span>Ã— Ballon d'Or winner Â· Forward Â· Argentina Â· Inter Miami CF (#10)</p>
         <p class="blurb">Widely regarded as the greatest footballer of all time, famous for extraordinary dribbling, playmaking, goalscoring, and vision.</p>
         <ul>
-          <li>2004â€“2021 â€” Barcelona: <span class="count" data-count="672">672</span> goals, <span class="count" data-count="10">10</span> La Liga titles, <span class="count" data-count="4">4</span> UEFA Champions League trophies</li>
-          <li>2022 â€” Captained Argentina to the FIFA World Cup, defeating France in the final</li>
-          <li>2023 â€” Joined Inter Miami and immediately helped win the Leagues Cup</li>
-          <li>2024â€“2025 â€” Back-to-back MLS MVP awards and Miami's first MLS Cup in 2025</li>
-          <li>2026 â€” Led Argentina to another World Cup final, scoring eight goals and winning the Silver Ball</li>
+          <li>2004–2021 — Barcelona: <span class="count" data-count="672">672</span> goals, <span class="count" data-count="10">10</span> La Liga titles, <span class="count" data-count="4">4</span> UEFA Champions League trophies</li>
+          <li>2022 — Captained Argentina to the FIFA World Cup, defeating France in the final</li>
+          <li>2023 — Joined Inter Miami and immediately helped win the Leagues Cup</li>
+          <li>2024–2025 — Back-to-back MLS MVP awards and Miami's first MLS Cup in 2025</li>
+          <li>2026 — Led Argentina to another World Cup final, scoring eight goals and winning the Silver Ball</li>
         </ul>
-        <p class="closer">Known for exceptional close control, rapid changes of direction, and clinical finishing â€” he dominates through balance, intelligence, and technique rather than pure physicality.</p>
+        <p class="closer">Known for exceptional close control, rapid changes of direction, and clinical finishing — he dominates through balance, intelligence, and technique rather than pure physicality.</p>
         <button class="play-btn" data-game="penalty">PLAY: PENALTY SHOOTOUT</button>
       </div>
     </div>
@@ -1448,12 +1490,12 @@
         <p class="sub">Former two-division UFC champion Â· <span class="count" data-count="17">17</span>-1 Â· Georgian-Spanish Â· Lightweight</p>
         <p class="blurb">One of the UFC's most accomplished modern fighters, known for explosive boxing, knockout power, Brazilian jiu-jitsu, and confidence.</p>
         <ul>
-          <li>2024 â€” Knocked out Alexander Volkanovski to win the UFC featherweight championship</li>
-          <li>2024 â€” First fighter ever to knock out Max Holloway, defending his title</li>
-          <li>2025 â€” First-round KO of Charles Oliveira to win the lightweight title, becoming a two-division champion</li>
-          <li>2026 â€” First professional defeat, losing the lightweight title to Justin Gaethje</li>
+          <li>2024 — Knocked out Alexander Volkanovski to win the UFC featherweight championship</li>
+          <li>2024 — First fighter ever to knock out Max Holloway, defending his title</li>
+          <li>2025 — First-round KO of Charles Oliveira to win the lightweight title, becoming a two-division champion</li>
+          <li>2026 — First professional defeat, losing the lightweight title to Justin Gaethje</li>
         </ul>
-        <p class="closer">He combines precise, powerful boxing with elite grappling â€” a BJJ black belt with eight submission wins â€” and is at his most dangerous at close range.</p>
+        <p class="closer">He combines precise, powerful boxing with elite grappling — a BJJ black belt with eight submission wins — and is at his most dangerous at close range.</p>
         <button class="play-btn" data-game="striker">PLAY: STRIKER TEST</button>
       </div>
     </div>
@@ -1692,25 +1734,25 @@
   <button class="game-close" aria-label="Close game">&#10005;</button>
   <h3 class="game-title">FREE THROWS</h3>
   <canvas id="hoopsCanvas" width="800" height="500"></canvas>
-  <p class="game-hint">flick the ball toward the hoop â€” bank it off the glass, swish for style</p>
+  <p class="game-hint">flick the ball toward the hoop — bank it off the glass, swish for style</p>
 </div>
 <div class="game-overlay" id="game-penalty">
   <button class="game-close" aria-label="Close game">&#10005;</button>
   <h3 class="game-title">PENALTY SHOOTOUT</h3>
   <canvas id="penaltyCanvas" width="800" height="500"></canvas>
-  <p class="game-hint">drag from the ball to aim, release to shoot â€” 5 shots</p>
+  <p class="game-hint">drag from the ball to aim, release to shoot — 5 shots</p>
 </div>
 <div class="game-overlay" id="game-striker">
   <button class="game-close" aria-label="Close game">&#10005;</button>
   <h3 class="game-title">STRIKER TEST</h3>
   <canvas id="strikerCanvas" width="800" height="500"></canvas>
-  <p class="game-hint">hit the pads as fast as you can â€” 30 seconds</p>
+  <p class="game-hint">hit the pads as fast as you can — 30 seconds</p>
 </div>
 <div class="game-overlay" id="game-lowrider">
   <button class="game-close" aria-label="Close game">&#10005;</button>
   <h3 class="game-title">E-14 CRUISE</h3>
   <canvas id="lowriderCanvas" width="800" height="500"></canvas>
-  <p class="game-hint">tap / space to hop the hydraulics â€” clear the potholes, duck the wires, grab the cans</p>
+  <p class="game-hint">tap / space to hop the hydraulics — clear the potholes, duck the wires, grab the cans</p>
 </div>
 
 <script>
@@ -2799,7 +2841,7 @@
         }
       }
       if (phase === 'result' && msgT <= 0) {
-        if (shots >= 5) { result = goals + ' / 5 â€” ' + (goals >= 4 ? 'CLINICAL' : goals >= 2 ? 'SOLID' : 'KEEP HIM ON THE BENCH'); phase = 'over'; }
+        if (shots >= 5) { result = goals + ' / 5 — ' + (goals >= 4 ? 'CLINICAL' : goals >= 2 ? 'SOLID' : 'KEEP HIM ON THE BENCH'); phase = 'over'; }
         else { ball = { x: 400, y: 430, tx: 400, ty: 130, t: 0, flying: false }; keeper.x = 400; phase = 'aim'; }
       }
       if (msgT > 0) msgT--;
@@ -2923,9 +2965,9 @@
         g.fillStyle = 'rgba(250,246,236,.9)'; g.fillRect(170, 170, 460, 170);
         g.strokeStyle = '#c0392b'; g.lineWidth = 3; g.strokeRect(170, 170, 460, 170);
         g.fillStyle = '#33302b'; g.font = '28px "Permanent Marker", cursive';
-        const l1 = hits + ' hits â€” best combo x' + bestCombo;
+        const l1 = hits + ' hits — best combo x' + bestCombo;
         g.fillText(l1, 400 - g.measureText(l1).width / 2, 225);
-        const avg = times.length ? (times.reduce((a, b) => a + b, 0) / times.length / 1000).toFixed(2) : 'â€”';
+        const avg = times.length ? (times.reduce((a, b) => a + b, 0) / times.length / 1000).toFixed(2) : '—';
         g.font = '20px "Permanent Marker", cursive';
         const l2 = 'avg reaction: ' + avg + 's';
         g.fillText(l2, 400 - g.measureText(l2).width / 2, 260);
