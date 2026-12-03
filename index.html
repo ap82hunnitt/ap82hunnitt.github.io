@@ -312,6 +312,13 @@
     .divider p { margin-top:14px; opacity:.6; max-width:520px; }
 
     footer.slide { display:block; text-align:center; opacity:.6; padding:80px 20px 40px; }
+    footer.slide .end-card { position:relative; z-index:2; display:inline-block; background:rgba(250,246,236,.92);
+      border:1.5px solid rgba(51,48,43,.25); border-radius:8px; padding:18px 34px 22px; margin:0 auto;
+      box-shadow:0 4px 16px rgba(80,60,30,.15); opacity:1; }
+    footer.slide .end-card p { margin:0 0 6px; font-size:22px; }
+    footer.slide .end-card .signbox { margin-top:8px; }
+    footer.slide .stamps { position:relative; z-index:2; opacity:1; }
+    footer.slide .skyline { opacity:.45; }
 
     /* gentle fade-in as each slide enters view */
     .reveal { opacity:0; transform:translateY(30px); transition:opacity .9s ease, transform .9s ease; }
@@ -897,126 +904,128 @@
         <svg class="map-svg" id="oaklandMap" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid meet">
           <defs>
             <linearGradient id="bay-grad" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stop-color="#a8cfe3"/>
+              <stop offset="0" stop-color="#9fc9e0"/>
               <stop offset="1" stop-color="#c8e2ef"/>
             </linearGradient>
+            <pattern id="water-tex" width="26" height="14" patternUnits="userSpaceOnUse">
+              <path d="M0 7 q6 -4 13 0 q6 -4 13 0" fill="none" stroke="#8fbcd4" stroke-width="1" opacity=".35"/>
+            </pattern>
           </defs>
-          <!-- ===== PACIFIC OCEAN (left) ===== -->
+          <!-- ===== OCEAN + BAY (everything not land) ===== -->
           <rect x="0" y="0" width="1000" height="700" fill="url(#bay-grad)"/>
-          <!-- ===== SF PENINSULA ===== -->
-          <path d="M 130 60
-                   C 150 100, 140 150, 155 200
-                   C 165 250, 155 300, 168 350
-                   C 178 395, 170 440, 185 480
-                   C 195 510, 210 530, 235 545
-                   C 260 558, 290 560, 310 572
-                   C 330 584, 350 600, 355 620
-                   C 358 640, 350 660, 335 672
-                   L 240 672
-                   C 225 660, 215 640, 205 620
-                   C 195 598, 180 580, 168 555
-                   C 155 528, 148 495, 140 460
-                   C 132 420, 122 380, 115 340
-                   C 108 300, 100 260, 95 220
-                   C 90 180, 85 140, 90 100
-                   C 95 75, 110 60, 130 60 Z"
+          <rect x="0" y="0" width="1000" height="700" fill="url(#water-tex)"/>
+          <!-- ===== SF PENINSULA (accurate: wide at north, tail south) ===== -->
+          <path d="M 150 55
+                   C 200 48, 260 52, 310 60
+                   C 350 66, 380 80, 388 110
+                   C 394 135, 385 160, 378 185
+                   C 371 210, 376 235, 370 260
+                   C 364 285, 352 305, 348 330
+                   C 344 355, 350 380, 344 405
+                   C 338 430, 326 450, 322 475
+                   C 318 500, 322 525, 312 548
+                   C 302 570, 284 588, 268 606
+                   C 252 624, 240 645, 228 665
+                   C 220 678, 210 686, 198 690
+                   C 186 694, 172 692, 160 686
+                   C 148 680, 140 668, 136 654
+                   C 132 638, 134 620, 128 604
+                   C 122 586, 110 572, 104 554
+                   C 98 534, 96 512, 92 490
+                   C 88 466, 84 442, 82 418
+                   C 80 392, 82 366, 78 340
+                   C 74 312, 70 284, 72 256
+                   C 74 226, 78 196, 84 166
+                   C 90 136, 100 106, 118 82
+                   C 128 68, 138 58, 150 55 Z"
                 fill="#f5eeda" stroke="#33302b" stroke-width="3" stroke-linejoin="round"/>
-          <!-- ===== MARIN (top) ===== -->
-          <path d="M 240 40
-                   C 280 35, 330 42, 370 50
-                   C 410 58, 450 55, 480 65
-                   C 505 74, 520 95, 515 120
-                   C 510 145, 490 160, 470 170
-                   C 450 180, 430 175, 410 185
-                   C 390 195, 370 190, 355 200
-                   C 340 210, 320 205, 305 215
-                   C 290 225, 270 220, 255 230
-                   C 242 238, 232 250, 228 265
-                   C 224 280, 216 290, 205 295
-                   C 195 300, 185 295, 180 285
-                   C 175 270, 178 250, 185 230
-                   C 192 208, 200 185, 210 160
-                   C 218 138, 224 115, 230 90
-                   C 233 72, 235 55, 240 40 Z"
+          <!-- SF street grid hint -->
+          <g stroke="#33302b" stroke-width=".6" opacity=".12">
+            <path d="M110 120 L360 105 M105 170 L365 155 M102 220 L368 205 M100 270 L370 255 M98 320 L366 305 M96 370 L360 355 M94 420 L350 405 M92 470 L340 455"/>
+            <path d="M130 80 L120 500 M180 75 L172 520 M230 70 L226 540 M280 68 L280 560 M330 72 L330 580"/>
+          </g>
+          <!-- ===== MARIN HEADLANDS (top) ===== -->
+          <path d="M 380 30
+                   C 420 24, 460 30, 500 38
+                   C 535 45, 565 42, 590 55
+                   C 610 66, 618 88, 612 110
+                   C 606 132, 588 145, 570 155
+                   C 552 165, 532 162, 514 172
+                   C 496 182, 478 178, 462 188
+                   C 446 198, 428 194, 414 202
+                   C 400 210, 384 206, 372 214
+                   C 360 222, 348 220, 340 228
+                   C 330 238, 322 234, 314 240
+                   C 304 248, 294 246, 286 250
+                   C 276 256, 268 252, 262 258
+                   C 254 266, 246 264, 240 270
+                   C 232 278, 224 276, 218 282
+                   C 210 290, 202 288, 196 292
+                   C 188 298, 180 296, 174 300
+                   C 166 306, 158 304, 152 306
+                   C 144 312, 138 310, 132 312
+                   C 124 318, 118 316, 112 318
+                   C 104 324, 98 322, 92 324
+                   C 84 330, 78 328, 72 330
+                   C 64 336, 58 334, 52 336
+                   C 44 342, 38 340, 32 342
+                   C 24 348, 16 346, 10 348
+                   L 10 30 Z"
                 fill="#e8e0cc" stroke="#33302b" stroke-width="3" stroke-linejoin="round"/>
-          <!-- ===== EAST BAY (Oakland side) ===== -->
-          <path d="M 560 120
-                   C 590 115, 620 120, 650 125
-                   C 680 130, 710 128, 740 135
-                   C 770 142, 800 140, 830 148
-                   C 860 156, 890 165, 910 185
-                   C 928 203, 938 228, 940 255
-                   C 942 285, 935 315, 928 345
-                   C 921 375, 925 405, 918 435
-                   C 911 465, 915 495, 908 525
-                   C 901 555, 905 585, 895 610
-                   C 885 635, 865 655, 840 665
-                   C 815 675, 785 672, 755 670
-                   C 725 668, 695 672, 665 668
-                   C 635 664, 605 668, 575 662
-                   C 545 656, 515 660, 490 650
-                   C 465 640, 445 620, 435 595
-                   C 425 570, 428 545, 440 525
-                   C 452 505, 470 495, 490 490
-                   C 510 485, 530 490, 545 480
-                   C 560 470, 570 455, 565 440
-                   C 560 425, 545 418, 535 405
-                   C 525 392, 528 375, 538 362
-                   C 548 349, 562 342, 570 328
-                   C 578 314, 574 298, 566 285
-                   C 558 272, 548 260, 545 245
-                   C 542 230, 548 215, 555 200
-                   C 562 185, 568 170, 566 155
-                   C 564 140, 560 130, 560 120 Z"
+          <!-- marin hills texture -->
+          <g stroke="#33302b" stroke-width="1.5" opacity=".25" fill="none">
+            <path d="M60 70 q16 -10 32 -2 M120 60 q16 -10 32 -2 M180 66 q16 -10 32 -2 M240 58 q16 -10 32 -2 M300 68 q16 -10 32 -2 M360 62 q16 -10 32 -2"/>
+            <path d="M90 110 q16 -10 32 -2 M150 100 q16 -10 32 -2 M210 108 q16 -10 32 -2 M270 100 q16 -10 32 -2 M330 110 q16 -10 32 -2"/>
+            <path d="M70 150 q16 -10 32 -2 M130 145 q16 -10 32 -2 M190 152 q16 -10 32 -2 M250 145 q16 -10 32 -2 M310 155 q16 -10 32 -2"/>
+          </g>
+          <!-- mount tamalpais star -->
+          <g transform="translate(150,90)">
+            <path d="M-16 8 L0 -14 L16 8 Z" fill="#cde8c4" stroke="#33302b" stroke-width="2"/>
+            <text x="0" y="24" font-family="Caveat, cursive" font-size="13" fill="#33302b" opacity=".7" text-anchor="middle">Mt Tam</text>
+          </g>
+          <!-- ===== EAST BAY (Oakland + Berkeley + south) ===== -->
+          <path d="M 545 100
+                   C 580 92, 615 96, 650 100
+                   C 685 104, 720 102, 755 108
+                   C 790 114, 825 112, 855 124
+                   C 885 136, 910 156, 925 182
+                   C 940 208, 945 238, 940 268
+                   C 935 298, 928 328, 925 358
+                   C 922 388, 926 418, 920 448
+                   C 914 478, 918 508, 910 538
+                   C 902 568, 888 596, 868 618
+                   C 848 640, 822 654, 794 660
+                   C 766 666, 736 662, 706 660
+                   C 676 658, 646 662, 616 658
+                   C 586 654, 556 658, 528 650
+                   C 500 642, 476 626, 460 602
+                   C 444 578, 438 550, 442 522
+                   C 446 494, 458 470, 476 452
+                   C 494 434, 516 424, 534 410
+                   C 552 396, 564 378, 570 358
+                   C 576 338, 572 318, 564 300
+                   C 556 282, 546 266, 542 248
+                   C 538 230, 540 212, 544 194
+                   C 548 176, 548 158, 546 140
+                   C 544 122, 543 108, 545 100 Z"
                 fill="#f5eeda" stroke="#33302b" stroke-width="3" stroke-linejoin="round"/>
-          <!-- ===== golden gate bridge ===== -->
-          <g stroke="#c0392b" stroke-width="4" fill="none">
-            <path d="M 175 195 L 235 190"/>
-            <path d="M 192 190 L 192 155 M 218 190 L 218 152" stroke-width="3"/>
-            <path d="M 192 155 Q 205 148 218 152" stroke-width="2"/>
-            <path d="M 175 195 L 192 190 M 235 190 L 218 190" stroke-width="2"/>
+          <!-- east bay street grid -->
+          <g stroke="#33302b" stroke-width=".6" opacity=".1">
+            <path d="M560 160 L920 150 M565 220 L925 210 M570 280 L928 270 M572 340 L925 332 M570 400 L920 392 M560 460 L915 452"/>
+            <path d="M620 110 L610 500 M700 105 L695 520 M780 110 L780 540 M860 120 L860 560"/>
           </g>
-          <text x="150" y="145" font-family="Caveat, cursive" font-size="15" fill="#c0392b" transform="rotate(-8 150 145)">Golden Gate</text>
-          <!-- ===== bay bridge ===== -->
-          <g stroke="#5b8fa8" stroke-width="3.5" fill="none">
-            <path d="M 355 340 L 445 335"/>
-            <path d="M 385 335 L 385 348 M 415 335 L 415 348" stroke-width="2.5"/>
-            <path d="M 385 348 Q 400 341 415 348" stroke-width="1.5"/>
+          <!-- oakland hills with trees -->
+          <g stroke="#33302b" stroke-width="2" opacity=".28" fill="none">
+            <path d="M 880 150 q20 -14 40 -4 M 888 210 q22 -12 42 0 M 882 280 q20 -10 40 2 M 888 350 q22 -12 40 0 M 882 420 q20 -10 40 2 M 886 490 q22 -12 40 0 M 860 555 q20 -10 40 2"/>
           </g>
-          <text x="360" y="322" font-family="Caveat, cursive" font-size="14" fill="#5b8fa8">Bay Bridge</text>
-          <!-- ===== san mateo bridge ===== -->
-          <g stroke="#5b8fa8" stroke-width="3" fill="none" opacity=".8">
-            <path d="M 355 520 L 500 515"/>
-            <path d="M 410 515 L 410 526 M 450 515 L 450 526" stroke-width="2"/>
+          <g fill="#4ade80" opacity=".45">
+            <circle cx="890" cy="160" r="2.5"/><circle cx="902" cy="168" r="2"/><circle cx="912" cy="158" r="2.2"/>
+            <circle cx="895" cy="220" r="2.2"/><circle cx="908" cy="228" r="2"/><circle cx="888" cy="288" r="2.4"/>
+            <circle cx="900" cy="296" r="2"/><circle cx="890" cy="356" r="2.2"/><circle cx="902" cy="362" r="2.4"/>
+            <circle cx="888" cy="428" r="2"/><circle cx="900" cy="434" r="2.2"/><circle cx="892" cy="498" r="2.4"/>
           </g>
-          <!-- ===== dumbarton ===== -->
-          <g stroke="#5b8fa8" stroke-width="2.5" fill="none" opacity=".7">
-            <path d="M 370 570 L 480 568"/>
-          </g>
-          <!-- ===== alcatraz ===== -->
-          <g transform="translate(330,240)">
-            <path d="M-14 4 L-10 -4 L10 -4 L14 4 Z" fill="#e8e0cc" stroke="#33302b" stroke-width="2"/>
-            <rect x="-6" y="-12" width="4" height="9" fill="#33302b"/>
-            <rect x="2" y="-12" width="4" height="9" fill="#33302b"/>
-            <text x="0" y="20" font-family="Caveat, cursive" font-size="13" fill="#33302b" text-anchor="middle">Alcatraz</text>
-          </g>
-          <!-- ===== SF landmarks ===== -->
-          <!-- downtown SF skyline hint -->
-          <g transform="translate(215,330)" opacity=".85">
-            <g stroke="#33302b" stroke-width="1.8" fill="#d9b98c">
-              <rect x="-22" y="-26" width="9" height="26"/>
-              <rect x="-10" y="-38" width="10" height="38"/>
-              <rect x="3" y="-30" width="9" height="30"/>
-              <rect x="15" y="-22" width="8" height="22"/>
-            </g>
-            <path d="M-10 -38 L-10 -46" stroke="#33302b" stroke-width="1.5"/>
-          </g>
-          <!-- coit tower -->
-          <g transform="translate(250,300)" opacity=".85">
-            <path d="M-3 10 L-3 -14 L3 -14 L3 10 Z" fill="#d9b98c" stroke="#33302b" stroke-width="1.5"/>
-            <path d="M-3 -14 L0 -20 L3 -14" fill="#c0392b" stroke="#33302b" stroke-width="1.2"/>
-          </g>
-          <!-- ===== oakland landmarks ===== -->
+          <!-- redwood park green -->
+          <ellipse cx="865" cy="300" rx="30" ry="42" fill="#cde8c4" stroke="#33302b" stroke-width="1.5" opacity=".85"/>
           <!-- lake merritt -->
           <path d="M 640 380
                    C 655 372, 675 374, 687 385
@@ -1025,6 +1034,9 @@
                    C 636 428, 628 414, 632 400
                    C 634 392, 636 385, 640 380 Z"
                 fill="#bcd9e8" stroke="#33302b" stroke-width="2.5"/>
+          <path d="M 652 396 q10 -4 20 0 M 660 412 q10 -4 20 0" stroke="#8fbcd4" stroke-width="1.5" fill="none"/>
+          <!-- lake temescal -->
+          <ellipse cx="620" cy="280" rx="24" ry="11" fill="#bcd9e8" stroke="#33302b" stroke-width="2"/>
           <!-- port cranes -->
           <g transform="translate(575,395)" opacity=".9">
             <g stroke="#33302b" stroke-width="2" fill="none">
@@ -1033,26 +1045,166 @@
             </g>
             <rect x="16" y="8" width="9" height="9" fill="#c0392b" stroke="#33302b" stroke-width="1.5"/>
           </g>
-          <!-- oakland hills -->
-          <g stroke="#33302b" stroke-width="2" opacity=".25" fill="none">
-            <path d="M 880 160 q20 -14 40 -4 M 885 230 q22 -12 42 0 M 878 300 q20 -10 40 2 M 885 370 q22 -12 40 0 M 880 440 q20 -10 40 2"/>
+          <g transform="translate(610,410)" opacity=".85">
+            <g stroke="#33302b" stroke-width="2" fill="none">
+              <path d="M0 30 L0 -14 M0 -14 L26 -14 M26 -14 L26 4 M20 -14 L20 8"/>
+              <path d="M-6 30 L34 30" stroke-width="2.5"/>
+            </g>
+            <rect x="16" y="8" width="9" height="9" fill="#1d4ed8" stroke="#33302b" stroke-width="1.5"/>
           </g>
-          <!-- ===== south bay ===== -->
-          <path d="M 490 650
-                   C 520 645, 550 648, 580 645
-                   C 610 642, 640 646, 670 643
-                   C 700 640, 730 644, 760 641
-                   C 790 638, 820 642, 840 640
-                   L 840 672 L 490 672 Z"
-                fill="#c8e2ef" opacity=".6"/>
-          <!-- ===== labels ===== -->
-          <text x="180" y="420" font-family="Permanent Marker, cursive" font-size="22" fill="#5b8fa8" transform="rotate(-80 180 420)" opacity=".6">PACIFIC</text>
-          <text x="440" y="300" font-family="Permanent Marker, cursive" font-size="20" fill="#5b8fa8" transform="rotate(-12 440 300)" opacity=".55">THE BAY</text>
-          <text x="255" y="560" font-family="Caveat, cursive" font-size="20" fill="#33302b" opacity=".7">San Francisco</text>
-          <text x="300" y="100" font-family="Caveat, cursive" font-size="18" fill="#33302b" opacity=".6">Marin</text>
-          <text x="700" y="200" font-family="Caveat, cursive" font-size="22" fill="#33302b" opacity=".75">OAKLAND</text>
-          <text x="640" y="620" font-family="Caveat, cursive" font-size="18" fill="#33302b" opacity=".55">East Bay</text>
-          <text x="560" y="665" font-family="Caveat, cursive" font-size="16" fill="#5b8fa8" opacity=".6">South Bay</text>
+          <!-- ===== GOLDEN GATE BRIDGE (connects Marin to SF) ===== -->
+          <g stroke="#c0392b" fill="none">
+            <!-- deck -->
+            <path d="M 96 300 L 268 292" stroke-width="5"/>
+            <!-- towers -->
+            <path d="M 140 296 L 138 210 M 136 210 L 148 210 M 146 210 L 146 296" stroke-width="4"/>
+            <path d="M 226 293 L 224 205 M 222 205 L 234 205 M 232 205 L 232 293" stroke-width="4"/>
+            <!-- tower crossbars -->
+            <path d="M 138 235 L 146 235 M 138 260 L 146 260 M 138 285 L 146 285" stroke-width="2.5"/>
+            <path d="M 224 230 L 232 230 M 224 255 L 232 255 M 224 280 L 232 280" stroke-width="2.5"/>
+            <!-- suspension cables -->
+            <path d="M 96 300 Q 140 250 142 210" stroke-width="2" fill="none"/>
+            <path d="M 142 210 Q 184 268 228 205" stroke-width="2"/>
+            <path d="M 228 205 Q 250 260 268 292" stroke-width="2"/>
+            <!-- vertical hangers -->
+            <path d="M 108 299 L 108 282 M 122 298 L 122 268 M 156 296 L 156 262 M 170 295 L 170 272 M 184 294 L 184 278 M 198 294 L 198 272 M 212 293 L 212 262 M 244 293 L 244 268 M 256 292 L 256 280" stroke-width="1.2"/>
+          </g>
+          <text x="118" y="188" font-family="Caveat, cursive" font-size="15" fill="#c0392b" transform="rotate(-6 118 188)">Golden Gate</text>
+          <!-- ===== BAY BRIDGE (connects SF to East Bay via Yerba Buena) ===== -->
+          <g stroke="#5b8fa8" fill="none">
+            <!-- west span: SF to island -->
+            <path d="M 348 330 L 470 322" stroke-width="5"/>
+            <!-- towers west span -->
+            <path d="M 385 327 L 383 250 M 381 250 L 393 250 M 391 250 L 391 327" stroke-width="3.5"/>
+            <path d="M 435 324 L 433 247 M 431 247 L 443 247 M 441 247 L 441 324" stroke-width="3.5"/>
+            <path d="M 383 272 L 391 272 M 383 295 L 391 295 M 433 269 L 441 269 M 433 292 L 441 292" stroke-width="2"/>
+            <!-- cables west -->
+            <path d="M 348 330 Q 385 285 387 250" stroke-width="1.8"/>
+            <path d="M 387 250 Q 412 300 437 247" stroke-width="1.8"/>
+            <path d="M 437 247 Q 455 295 470 322" stroke-width="1.8"/>
+            <!-- hangers west -->
+            <path d="M 360 329 L 360 315 M 370 328 L 370 305 M 400 326 L 400 292 M 412 325 L 412 296 M 424 324 L 424 292 M 452 323 L 452 305 M 460 323 L 460 313" stroke-width="1"/>
+          </g>
+          <!-- yerba buena island -->
+          <path d="M 470 322
+                   C 478 314, 492 312, 500 318
+                   C 508 324, 510 334, 504 342
+                   C 498 350, 486 352, 478 346
+                   C 470 340, 466 330, 470 322 Z"
+                fill="#e8e0cc" stroke="#33302b" stroke-width="2.5"/>
+          <path d="M 480 326 l4 -6 4 6 -4 4 Z" fill="#4ade80" stroke="#33302b" stroke-width="1.2"/>
+          <g stroke="#5b8fa8" fill="none">
+            <!-- east span: island to East Bay -->
+            <path d="M 504 340 L 560 348" stroke-width="5"/>
+            <!-- cantilever tower -->
+            <path d="M 530 346 L 528 280 M 526 280 L 538 280 M 536 280 L 536 346" stroke-width="3.5"/>
+            <path d="M 526 300 L 536 300 M 526 320 L 536 320" stroke-width="2"/>
+            <!-- cables east -->
+            <path d="M 504 340 Q 518 310 530 280" stroke-width="1.8"/>
+            <path d="M 536 280 Q 548 320 560 348" stroke-width="1.8"/>
+            <path d="M 512 342 L 512 330 M 520 344 L 520 322 M 544 346 L 544 322 M 552 347 L 552 334" stroke-width="1"/>
+          </g>
+          <text x="395" y="238" font-family="Caveat, cursive" font-size="14" fill="#5b8fa8">Bay Bridge</text>
+          <!-- ===== SAN MATEO BRIDGE ===== -->
+          <g stroke="#5b8fa8" fill="none" opacity=".85">
+            <path d="M 322 520 L 500 512" stroke-width="4"/>
+            <path d="M 380 516 L 378 470 M 376 470 L 388 470 M 386 470 L 386 516" stroke-width="3"/>
+            <path d="M 440 514 L 438 468 M 436 468 L 448 468 M 446 468 L 446 514" stroke-width="3"/>
+            <path d="M 322 520 Q 380 490 386 470 M 386 470 Q 416 510 446 468 M 446 468 Q 474 505 500 512" stroke-width="1.5"/>
+          </g>
+          <text x="380" y="458" font-family="Caveat, cursive" font-size="12" fill="#5b8fa8" opacity=".8">San Mateo</text>
+          <!-- ===== DUMBARTON ===== -->
+          <g stroke="#5b8fa8" fill="none" opacity=".75">
+            <path d="M 330 575 L 490 570" stroke-width="3"/>
+            <path d="M 390 573 L 388 540 M 386 540 L 398 540 M 396 540 L 396 573" stroke-width="2.5"/>
+            <path d="M 440 572 L 438 540 M 436 540 L 448 540 M 446 540 L 446 572" stroke-width="2.5"/>
+          </g>
+          <!-- ===== ALCATRAZ ===== -->
+          <g transform="translate(420,250)">
+            <path d="M-16 5 L-11 -5 L11 -5 L16 5 Z" fill="#e8e0cc" stroke="#33302b" stroke-width="2"/>
+            <rect x="-7" y="-14" width="5" height="10" fill="#33302b"/>
+            <rect x="0" y="-16" width="6" height="12" fill="#33302b"/>
+            <rect x="8" y="-13" width="5" height="9" fill="#33302b"/>
+            <path d="M-20 8 q6 -4 12 0 M8 8 q6 -4 12 0" stroke="#8fbcd4" stroke-width="1.5" fill="none"/>
+            <text x="0" y="24" font-family="Caveat, cursive" font-size="13" fill="#33302b" text-anchor="middle">Alcatraz</text>
+          </g>
+          <!-- ===== ALAMEDA ISLAND (in the estuary along the East Bay shore) ===== -->
+          <path d="M 640 545
+                   C 670 538, 700 540, 730 542
+                   C 760 544, 790 540, 810 546
+                   C 822 550, 826 560, 818 568
+                   C 806 576, 780 574, 755 574
+                   C 725 574, 695 572, 665 572
+                   C 648 572, 636 564, 636 556
+                   C 636 550, 636 547, 640 545 Z"
+                fill="#f5eeda" stroke="#33302b" stroke-width="2"/>
+          <text x="700" y="562" font-family="Caveat, cursive" font-size="13" fill="#33302b" opacity=".6">Alameda</text>
+          <!-- ===== SF LANDMARKS ===== -->
+          <!-- downtown SF skyline -->
+          <g transform="translate(240,330)" opacity=".9">
+            <g stroke="#33302b" stroke-width="1.8" fill="#d9b98c">
+              <rect x="-30" y="-30" width="11" height="30"/>
+              <rect x="-16" y="-44" width="12" height="44"/>
+              <rect x="-1" y="-36" width="11" height="36"/>
+              <rect x="12" y="-26" width="10" height="26"/>
+              <rect x="24" y="-32" width="10" height="32"/>
+            </g>
+            <path d="M-16 -44 L-16 -54 M-12 -44 L-12 -50" stroke="#33302b" stroke-width="1.5"/>
+            <g fill="#33302b" opacity=".4">
+              <rect x="-13" y="-38" width="3" height="4"/><rect x="-8" y="-38" width="3" height="4"/>
+              <rect x="-13" y="-30" width="3" height="4"/><rect x="-8" y="-30" width="3" height="4"/>
+              <rect x="2" y="-30" width="3" height="4"/><rect x="7" y="-30" width="3" height="4"/>
+            </g>
+          </g>
+          <!-- coit tower -->
+          <g transform="translate(285,295)" opacity=".9">
+            <path d="M-4 12 L-4 -16 L4 -16 L4 12 Z" fill="#d9b98c" stroke="#33302b" stroke-width="1.8"/>
+            <path d="M-4 -16 L0 -24 L4 -16" fill="#c0392b" stroke="#33302b" stroke-width="1.5"/>
+            <g fill="#33302b" opacity=".4"><rect x="-2" y="-10" width="2" height="4"/><rect x="0" y="-10" width="2" height="4"/></g>
+          </g>
+          <!-- ===== SAILBOAT + SHIP ===== -->
+          <g transform="translate(430,180)" opacity=".9">
+            <path d="M0 0 L0 -22 L14 0 Z" fill="#faf6ec" stroke="#33302b" stroke-width="1.5"/>
+            <path d="M0 -22 L0 0 L-11 0 Z" fill="#f0b429" stroke="#33302b" stroke-width="1.5"/>
+            <path d="M-16 2 L16 2 L12 6 L-12 6 Z" fill="#33302b"/>
+            <path d="M0 6 q3 4 0 8 M0 6 q-3 4 0 8" stroke="#8fbcd4" stroke-width="1.5" fill="none"/>
+          </g>
+          <g transform="translate(470,430)" opacity=".85">
+            <path d="M-26 0 L22 0 L18 8 L-22 8 Z" fill="#c0392b" stroke="#33302b" stroke-width="1.5"/>
+            <rect x="-18" y="-8" width="8" height="8" fill="#38bdf8" stroke="#33302b" stroke-width="1"/>
+            <rect x="-8" y="-8" width="8" height="8" fill="#f0b429" stroke="#33302b" stroke-width="1"/>
+            <rect x="2" y="-8" width="8" height="8" fill="#4ade80" stroke="#33302b" stroke-width="1"/>
+          </g>
+          <!-- ===== LABELS ===== -->
+          <text x="40" y="480" font-family="Permanent Marker, cursive" font-size="22" fill="#5b8fa8" transform="rotate(-80 40 480)" opacity=".55">PACIFIC</text>
+          <text x="440" y="200" font-family="Permanent Marker, cursive" font-size="18" fill="#5b8fa8" transform="rotate(-10 440 200)" opacity=".5">THE BAY</text>
+          <text x="200" y="580" font-family="Caveat, cursive" font-size="20" fill="#33302b" opacity=".7">San Francisco</text>
+          <text x="120" y="60" font-family="Caveat, cursive" font-size="17" fill="#33302b" opacity=".55">Marin</text>
+          <text x="700" y="180" font-family="Caveat, cursive" font-size="22" fill="#33302b" opacity=".75">OAKLAND</text>
+          <text x="640" y="630" font-family="Caveat, cursive" font-size="17" fill="#33302b" opacity=".5">East Bay</text>
+          <text x="540" y="665" font-family="Caveat, cursive" font-size="15" fill="#5b8fa8" opacity=".55">South Bay</text>
+          <text x="480" y="345" font-family="Caveat, cursive" font-size="11" fill="#33302b" opacity=".5">Yerba Buena</text>
+          <!-- neighborhood labels -->
+          <g font-family="Caveat, cursive" font-size="13" fill="#33302b" opacity=".5">
+            <text x="640" y="250">Berkeley</text>
+            <text x="770" y="270">Montclair</text>
+            <text x="760" y="430">Laurel</text>
+            <text x="590" y="330">Emeryville</text>
+            <text x="660" y="440">Fruitvale</text>
+            <text x="700" y="500">San Leandro</text>
+            <text x="180" y="200">Richmond</text>
+            <text x="150" y="330">Sunset</text>
+            <text x="200" y="450">Mission</text>
+          </g>
+          <!-- title cartouche -->
+          <g transform="translate(790,660)">
+            <rect x="-120" y="-30" width="240" height="38" rx="6" fill="#faf6ec" stroke="#33302b" stroke-width="2" opacity=".95"/>
+            <text x="0" y="-6" font-family="Permanent Marker, cursive" font-size="22" fill="#33302b" text-anchor="middle" transform="rotate(-1.5 0 -6)">THE BAY</text>
+          </g>
+          <!-- home starburst -->
+          <g transform="translate(790,470)" opacity=".9">
+            <path d="M0 -26 L6 -8 L25 -8 L10 4 L15 22 L0 11 L-15 22 L-10 4 L-25 -8 L-6 -8 Z" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="4 3"/>
+          </g>
           <!-- pins injected by JS -->
           <g id="mapPins"></g>
         </svg>
@@ -1611,21 +1763,18 @@
         <!-- paper airplane with dotted trail top-left -->
         <path class="st" style="--d:.5s" pathLength="100" stroke="#9ca3af" stroke-width="2" stroke-dasharray="4 6" d="M180 140 Q280 100 380 130 Q440 150 470 180"/>
         <path class="fl" style="--d:.6s" fill="#ffffff" stroke="#33302b" stroke-width="2" d="M470 180 L505 165 L485 195 Z M470 180 L505 165 L492 192 Z"/>
-        <!-- waving hand top-right -->
-        <path class="st" style="--d:.7s" pathLength="100" stroke="#33302b" stroke-width="3" d="M880 150 Q880 110 900 110 Q918 110 916 145 M916 145 Q922 105 940 108 Q956 112 948 148 M948 148 Q958 112 975 118 Q990 124 980 155 M980 155 Q992 128 1005 136 Q1016 144 1002 168"/>
-        <path class="st" style="--d:.8s" pathLength="100" stroke="#33302b" stroke-width="3" d="M880 150 Q872 185 905 195 Q950 205 985 185 Q1005 172 1002 168"/>
-        <path class="fl" style="--d:.85s" fill="#f9a8d4" d="M890 160 Q890 185 910 190 Q945 197 970 183 Q982 176 980 168 L890 160 Z"/>
-        <path class="st" style="--d:.9s" pathLength="100" stroke="#9ca3af" stroke-width="2.5" d="M840 130 q-12 -8 -8 -22 M830 165 q-14 -2 -16 -16"/>
         <!-- marginalia: see ya -->
         <text class="fl" style="--d:1.3s" x="890" y="250" font-family="Caveat, cursive" font-size="26" fill="#1d4ed8" transform="rotate(-3 890 250)">see ya</text>
         <path class="st" style="--d:1.4s" pathLength="100" stroke="#1d4ed8" stroke-width="2" d="M892 262 q22 5 45 1"/>
       </svg>
     </div>
-    <p>Made by Aaron Pena</p>
-    <div class="signbox">
-      <label for="signInput">sign the notebook:</label>
-      <input id="signInput" maxlength="24" placeholder="your name" autocomplete="off">
-      <div id="signatures"></div>
+    <div class="end-card">
+      <p>Made by Aaron Pena</p>
+      <div class="signbox">
+        <label for="signInput">sign the notebook:</label>
+        <input id="signInput" maxlength="24" placeholder="your name" autocomplete="off">
+        <div id="signatures"></div>
+      </div>
     </div>
     <div class="stamps" id="stamps"></div>
     <div class="skyline" aria-hidden="true"></div>
@@ -1829,6 +1978,15 @@
   <!-- building 3 warehouse -->
   <path class="st" style="--d:0.85s" pathLength="100" d="M232 600 L234 460 L328 458 L330 600"/>
   <path class="st thin" style="--d:0.95s" pathLength="100" d="M234 460 L280 446 L328 458"/>
+  <!-- building 3b: new mid-rise between warehouse and building 4 -->
+  <path class="st" style="--d:1.0s" pathLength="100" d="M360 600 L362 420 L420 418 L422 600"/>
+  <path class="st thin" style="--d:1.05s" pathLength="100" d="M372 445 h12 v13 h-12 Z M396 445 h12 v13 h-12 Z M372 480 h12 v13 h-12 Z M396 480 h12 v13 h-12 Z M372 515 h12 v13 h-12 Z M396 515 h12 v13 h-12 Z M372 550 h12 v13 h-12 Z M396 550 h12 v13 h-12 Z"/>
+  <!-- building 3c: stepped tower -->
+  <path class="st" style="--d:1.08s" pathLength="100" d="M450 600 L452 350 L478 348 L478 320 L506 318 L506 600"/>
+  <path class="st thin" style="--d:1.12s" pathLength="100" d="M460 380 h10 v12 h-10 Z M486 380 h10 v12 h-10 Z M460 420 h10 v12 h-10 Z M486 420 h10 v12 h-10 Z M460 460 h10 v12 h-10 Z M486 460 h10 v12 h-10 Z M460 500 h10 v12 h-10 Z M486 500 h10 v12 h-10 Z M460 540 h10 v12 h-10 Z M486 540 h10 v12 h-10 Z"/>
+  <!-- building 3d: small flat-top -->
+  <path class="st" style="--d:1.15s" pathLength="100" d="M540 600 L542 470 L590 468 L592 600"/>
+  <path class="st thin" style="--d:1.18s" pathLength="100" d="M552 495 h10 v12 h-10 Z M572 495 h10 v12 h-10 Z M552 530 h10 v12 h-10 Z M572 530 h10 v12 h-10 Z M552 565 h10 v12 h-10 Z M572 565 h10 v12 h-10 Z"/>
   <!-- building 4 with water tank -->
   <path class="st" style="--d:1.1s" pathLength="100" d="M650 600 L652 400 L728 398 L730 600"/>
   <path class="st thin" style="--d:1.2s" pathLength="100" d="M676 398 L676 360 Q676 350 684 350 Q692 350 692 360 L692 398"/>
@@ -1842,6 +2000,12 @@
   <!-- building 6 -->
   <path class="st" style="--d:1.85s" pathLength="100" d="M855 600 L857 460 L923 458 L925 600"/>
   <path class="st thin" style="--d:1.95s" pathLength="100" d="M872 490 h12 v14 h-12 Z M896 490 h12 v14 h-12 Z M872 540 h12 v14 h-12 Z M896 540 h12 v14 h-12 Z"/>
+  <!-- building 7: far right mid-rise -->
+  <path class="st" style="--d:2.0s" pathLength="100" d="M1030 600 L1032 430 L1090 428 L1092 600"/>
+  <path class="st thin" style="--d:2.05s" pathLength="100" d="M1044 455 h11 v13 h-11 Z M1066 455 h11 v13 h-11 Z M1044 490 h11 v13 h-11 Z M1066 490 h11 v13 h-11 Z M1044 525 h11 v13 h-11 Z M1066 525 h11 v13 h-11 Z M1044 560 h11 v13 h-11 Z M1066 560 h11 v13 h-11 Z"/>
+  <!-- building 8: right edge tower -->
+  <path class="st" style="--d:2.08s" pathLength="100" d="M1130 600 L1132 380 L1180 378 L1182 600"/>
+  <path class="st thin" style="--d:2.12s" pathLength="100" d="M1142 410 h10 v12 h-10 Z M1162 410 h10 v12 h-10 Z M1142 450 h10 v12 h-10 Z M1162 450 h10 v12 h-10 Z M1142 490 h10 v12 h-10 Z M1162 490 h10 v12 h-10 Z M1142 530 h10 v12 h-10 Z M1162 530 h10 v12 h-10 Z M1142 565 h10 v12 h-10 Z M1162 565 h10 v12 h-10 Z"/>
   <!-- bay bridge tower (simplified, no cables under the sun) -->
   <path class="st" style="--d:2.1s" pathLength="100" d="M920 600 L922 280"/>
   <path class="st" style="--d:2.2s" pathLength="100" d="M958 600 L960 280"/>
@@ -3618,15 +3782,15 @@
       title: 'Lake Merritt',
       text: 'The Jewel. 140 acres of tidal lagoon, America\u2019s first wildlife refuge (1870). Three miles around and everybody walks it.',
       doodle: '<svg class="doodle" viewBox="0 0 240 86"><path d="M60 50 Q90 30 130 42 Q170 54 180 44 Q190 36 170 30 Q130 18 100 28 Q70 38 60 50 Z" fill="#bcd9e8" stroke="#33302b" stroke-width="2.5"/><path d="M90 40 q14 -5 28 0 M120 48 q14 -5 28 0" stroke="#7fb3cc" stroke-width="2" fill="none"/><g stroke="#33302b" stroke-width="2"><path d="M150 30 q4 -14 18 -14 M168 16 l-4 -6 M168 16 l6 -2"/></g><ellipse cx="70" cy="62" rx="5" ry="3" fill="#33302b"/><ellipse cx="160" cy="64" rx="5" ry="3" fill="#33302b"/></svg>' },
-    downtown: { x: 610, y: 350, label: 'Downtown',
+    downtown: { x: 615, y: 350, label: 'Downtown',
       title: 'Downtown Oakland',
       text: 'City Center, the Tribune Tower, and Oakland\u2019s one tall-ish skyline.',
       doodle: '<svg class="doodle" viewBox="0 0 240 86"><g stroke="#33302b" stroke-width="2" fill="#d9b98c"><rect x="70" y="30" width="22" height="46"/><rect x="98" y="18" width="26" height="58"/><rect x="130" y="36" width="20" height="40"/><rect x="156" y="26" width="24" height="50"/></g><path d="M104 18 L104 8 M108 18 L108 10" stroke="#33302b" stroke-width="2"/><g fill="#33302b" opacity=".5"><rect x="102" y="26" width="5" height="5"/><rect x="112" y="26" width="5" height="5"/><rect x="102" y="36" width="5" height="5"/><rect x="76" y="38" width="5" height="5"/><rect x="160" y="34" width="5" height="5"/></g></svg>' },
-    port: { x: 580, y: 420, label: 'The Port',
+    port: { x: 575, y: 415, label: 'The Port',
       title: 'Port of Oakland',
       text: 'Those giant cranes. The story goes they inspired the AT-AT walkers in Star Wars.',
       doodle: '<svg class="doodle" viewBox="0 0 240 86"><g stroke="#33302b" stroke-width="2.5" fill="none"><path d="M60 75 L60 25 M60 25 L120 25 M120 25 L120 40 M120 30 L100 30 M100 30 L100 45"/><path d="M150 75 L150 30 M150 30 L200 30 M200 30 L200 42"/><path d="M55 75 h15 M145 75 h15"/></g><rect x="95" y="45" width="14" height="14" fill="#c0392b" stroke="#33302b" stroke-width="2"/><path d="M50 75 h145" stroke="#33302b" stroke-width="3"/></svg>' },
-    jacklondon: { x: 590, y: 445, label: 'Jack London',
+    jacklondon: { x: 570, y: 445, label: 'Jack London',
       title: 'Jack London Square',
       text: 'The waterfront, Heinold\u2019s First & Last Chance (a bar since 1883), and the planks by the water.',
       doodle: '<svg class="doodle" viewBox="0 0 240 86"><path d="M30 60 h180" stroke="#33302b" stroke-width="3"/><g stroke="#33302b" stroke-width="2"><path d="M50 60 L50 30 L80 30 L80 60 M80 40 L110 40 L110 60 M110 30 L140 30 L140 60"/></g><circle cx="170" cy="40" r="10" fill="#f0b429" stroke="#92400e" stroke-width="2"/><path d="M170 30 q-8 -10 0 -16 M170 30 q8 -10 0 -16" stroke="#92400e" stroke-width="2" fill="none"/><path d="M40 68 h160 M40 74 h160" stroke="#7fb3cc" stroke-width="2" opacity=".6"/></svg>' },
@@ -3638,7 +3802,7 @@
       title: 'The Coliseum',
       text: 'Raiders, A\u2019s, and the Warriors\u2019 old house. The Black Hole lived here. It will always just be the Coliseum.',
       doodle: '<svg class="doodle" viewBox="0 0 240 86"><ellipse cx="120" cy="55" rx="75" ry="22" fill="none" stroke="#33302b" stroke-width="2.5"/><path d="M60 40 Q120 20 180 40" stroke="#33302b" stroke-width="2.5" fill="none"/><path d="M75 62 Q120 48 165 62" stroke="#33302b" stroke-width="2" fill="none"/><g stroke="#33302b" stroke-width="2"><path d="M95 70 L95 78 M120 72 L120 82 M145 70 L145 78"/></g><path d="M50 30 l-8 -12 M190 30 l8 -12" stroke="#33302b" stroke-width="2"/><circle cx="120" cy="30" r="6" fill="#33302b"/></svg>' },
-    redwood: { x: 860, y: 300, label: 'Redwood Park',
+    redwood: { x: 865, y: 300, label: 'Redwood Park',
       title: 'Redwood Regional',
       text: 'A whole redwood forest tucked in the East Oakland hills. You forget you are in a city.',
       doodle: '<svg class="doodle" viewBox="0 0 240 86"><g stroke="#33302b" stroke-width="2" fill="#4ade80"><polygon points="60,75 60,30 75,45 78,22 90,40 95,18 108,42 112,28 122,48 128,32 138,52 138,75"/><polygon points="150,75 150,35 162,48 166,28 176,44 182,24 192,46 198,34 206,54 206,75"/></g><path d="M50 75 h160" stroke="#92400e" stroke-width="3"/></svg>' },
@@ -3646,23 +3810,23 @@
       title: 'Lake Temescal',
       text: 'North Oakland gem. Picnics, the little beach, and the freeway noise you stop noticing after a while.',
       doodle: '<svg class="doodle" viewBox="0 0 240 86"><ellipse cx="120" cy="55" rx="80" ry="22" fill="#bcd9e8" stroke="#33302b" stroke-width="2.5"/><path d="M70 52 q14 -5 28 0 M110 60 q14 -5 28 0 M150 50 q14 -5 28 0" stroke="#7fb3cc" stroke-width="2" fill="none"/><path d="M60 30 q10 -18 20 0 M160 26 q10 -18 20 0" stroke="#4ade80" stroke-width="3" fill="none"/><circle cx="95" cy="28" r="9" fill="#f0b429" stroke="#92400e" stroke-width="2"/><path d="M95 19 v-8 M104 28 h8 M95 37 v8 M86 28 h-8" stroke="#92400e" stroke-width="2"/></svg>' },
-    alameda: { x: 660, y: 540, label: 'Alameda',
+    alameda: { x: 700, y: 558, label: 'Alameda',
       title: 'Alameda',
       text: 'The island next door. Beaches, the old naval air station, and the best 4th of July fireworks in the Bay.',
       doodle: '<svg class="doodle" viewBox="0 0 240 86"><path d="M50 55 Q120 35 190 55 L190 60 Q120 44 50 60 Z" fill="#f5eeda" stroke="#33302b" stroke-width="2.5"/><path d="M30 62 q10 -6 20 0 M70 66 q10 -6 20 0 M120 68 q10 -6 20 0 M170 66 q10 -6 20 0 M210 62 q10 -6 20 0" stroke="#7fb3cc" stroke-width="2" fill="none"/><g stroke="#33302b" stroke-width="2"><path d="M100 50 L100 34 M100 34 l-12 4 M100 34 l12 4 M100 34 l-2 -12"/></g></svg>' },
-    goldengate: { x: 205, y: 195, label: 'Golden Gate',
+    goldengate: { x: 182, y: 295, label: 'Golden Gate',
       title: 'Golden Gate Bridge',
       text: 'The one and only. Opened 1937, painted \u201CInternational Orange.\u201D When the fog rolls through the towers, that\u2019s the Bay at its best.',
       doodle: '<svg class="doodle" viewBox="0 0 240 86"><g stroke="#c0392b" stroke-width="4" fill="none"><path d="M40 70 L200 70"/><path d="M75 70 L75 20 M165 70 L165 20" stroke-width="5"/><path d="M75 20 Q120 10 165 20" stroke-width="3"/><path d="M40 70 L75 62 M200 70 L165 62" stroke-width="3"/></g><path d="M75 35 Q120 28 165 35 M75 50 Q120 43 165 50" stroke="#c0392b" stroke-width="1.5" fill="none" opacity=".6"/></svg>' },
-    alcatraz: { x: 330, y: 240, label: 'Alcatraz',
+    alcatraz: { x: 420, y: 250, label: 'Alcatraz',
       title: 'Alcatraz',
       text: 'The Rock. Federal prison 1934\u20131963, Native American occupation 1969\u201371. Now the birds run it.',
       doodle: '<svg class="doodle" viewBox="0 0 240 86"><path d="M60 60 L75 40 L165 40 L180 60 Z" fill="#e8e0cc" stroke="#33302b" stroke-width="2.5"/><rect x="90" y="26" width="8" height="16" fill="#33302b"/><rect x="110" y="22" width="10" height="20" fill="#33302b"/><rect x="134" y="26" width="8" height="16" fill="#33302b"/><path d="M50 66 q10 -5 20 0 M170 66 q10 -5 20 0" stroke="#7fb3cc" stroke-width="2" fill="none"/></svg>' },
-    coit: { x: 250, y: 300, label: 'Coit Tower',
+    coit: { x: 285, y: 295, label: 'Coit Tower',
       title: 'Coit Tower',
       text: 'Telegraph Hill, 210 feet, built 1933. The murals inside are Depression-era WPA art. Best view of the Bay.',
       doodle: '<svg class="doodle" viewBox="0 0 240 86"><path d="M110 70 L110 20 L130 20 L130 70 Z" fill="#d9b98c" stroke="#33302b" stroke-width="2.5"/><path d="M110 20 L120 6 L130 20" fill="#c0392b" stroke="#33302b" stroke-width="2"/><g fill="#33302b" opacity=".5"><rect x="113" y="30" width="4" height="6"/><rect x="123" y="30" width="4" height="6"/><rect x="113" y="42" width="4" height="6"/><rect x="123" y="42" width="4" height="6"/></g><path d="M90 70 h60" stroke="#33302b" stroke-width="3"/></svg>' },
-    oraclepark: { x: 265, y: 420, label: 'Oracle Park',
+    oraclepark: { x: 310, y: 430, label: 'Oracle Park',
       title: 'Oracle Park',
       text: 'The Giants\u2019 house by the water. McCovey Cove out in right field where kayaks wait for splash hits.',
       doodle: '<svg class="doodle" viewBox="0 0 240 86"><path d="M50 60 Q120 25 190 60" fill="none" stroke="#33302b" stroke-width="3"/><path d="M55 60 Q120 32 185 60" fill="none" stroke="#33302b" stroke-width="2"/><g stroke="#33302b" stroke-width="2"><path d="M60 60 L60 70 M100 48 L100 70 M140 48 L140 70 M180 60 L180 70"/></g><circle cx="120" cy="55" r="6" fill="#f0b429" stroke="#33302b" stroke-width="2"/><path d="M40 75 q10 -5 20 0 M180 75 q10 -5 20 0" stroke="#7fb3cc" stroke-width="2" fill="none"/></svg>' },
