@@ -82,6 +82,7 @@
 
     /* hand-drawn skyline that sketches itself in */
     .slide > .skyline { position:absolute; left:-10%; right:-10%; bottom:0; height:96%; z-index:0; pointer-events:none; opacity:.85; }
+    #intro .slide > .skyline { opacity:.5; }
     .skyline svg { width:100%; height:100%; display:block; }
     .skyline .st { fill:none; stroke:#33302b; stroke-width:3; stroke-linecap:round; stroke-linejoin:round;
       stroke-dasharray:101; stroke-dashoffset:101; }
@@ -398,13 +399,13 @@
     .slide > #sprayCanvas { position:absolute; inset:0; z-index:2; pointer-events:none; }
     .slide.spraying > #sprayCanvas { pointer-events:auto; }
     body.spraymode { cursor:crosshair; }
-    .spray-ui { position:absolute; left:50%; top:22px; transform:translateX(-50%); z-index:3;
-      display:flex; gap:10px; align-items:center; flex-wrap:wrap; justify-content:center; }
+    .spray-ui { position:absolute; right:20px; top:20px; z-index:3;
+      display:flex; flex-direction:column; gap:8px; align-items:flex-end; }
     .spray-btn { font-family:'Permanent Marker', cursive; font-size:15px; letter-spacing:1px;
       padding:8px 18px; border:2px solid #33302b; color:#33302b; background:rgba(250,246,236,.9);
       border-radius:30px; cursor:pointer; transition:all .2s; }
     .spray-btn:hover { transform:rotate(-2deg) scale(1.05); }
-    .spray-palette { display:none; gap:8px; align-items:center; }
+    .spray-palette { display:none; gap:8px; align-items:center; flex-wrap:wrap; justify-content:flex-end; max-width:210px; }
     .spray-ui.on .spray-palette { display:flex; }
     .spray-palette button { width:26px; height:26px; border-radius:50%; border:2px solid #33302b; cursor:pointer; transition:transform .15s; }
     .spray-palette button:hover { transform:scale(1.25); }
@@ -512,9 +513,7 @@
     <div class="content reveal">
       <h1>Hey, I'm Aaron.</h1>
       <p class="typed"><span id="typed-text"></span><span class="caret"></span></p>
-      <p>Engineering intern, creator, and curious mind — here are some of my interests.</p>
       <div class="tap">Tap to turn the page</div>
-      <div class="swipe-hint">or swipe &larr; &rarr;</div>
     </div>
     <div class="skyline" aria-hidden="true"></div>
       </div>
@@ -600,7 +599,7 @@
           part of who I am and how I see the world. Outside of that, you'll usually find me
           watching football or fights, or with headphones on. 
         </p>
-        <p class="closer">Currently: Engineering intern Â· Learning the craft Â· East Oakland, CA — Eastside raised</p>
+        <p class="closer">Currently: Engineering intern · Learning the craft · East Oakland, CA — Eastside raised</p>
       </div>
     </div>
       </div>
@@ -888,80 +887,213 @@
       <div class="map-wrap">
         <svg class="map-svg" id="oaklandMap" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid meet">
           <defs>
+            <linearGradient id="bay-grad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#a8cfe3"/>
+              <stop offset="1" stop-color="#c8e2ef"/>
+            </linearGradient>
             <pattern id="map-grid" width="50" height="50" patternUnits="userSpaceOnUse">
-              <path d="M50 0 L0 0 0 50" fill="none" stroke="#33302b" stroke-width=".5" opacity=".12"/>
+              <path d="M50 0 L0 0 0 50" fill="none" stroke="#33302b" stroke-width=".5" opacity=".1"/>
             </pattern>
           </defs>
-          <!-- bay water -->
-          <path d="M0 0 L262 0 Q258 60 268 120 Q280 190 258 250 Q240 300 262 350 Q280 400 262 450 Q250 500 268 540 Q282 575 300 596 L300 700 L0 700 Z" fill="#bcd9e8"/>
-          <!-- estuary + alameda water -->
-          <path d="M300 596 Q360 570 430 578 Q520 586 590 570 Q660 554 700 566 Q740 578 780 596 L780 700 L300 700 Z" fill="#bcd9e8"/>
-          <path d="M380 640 Q470 622 560 636 Q650 650 700 640 L700 700 L380 700 Z" fill="#bcd9e8"/>
-          <!-- water texture: waves + sailboat + bay bridge -->
-          <g stroke="#7fb3cc" stroke-width="1.5" opacity=".5">
-            <path d="M60 80 q20 -6 40 0 M40 160 q20 -6 40 0 M70 240 q20 -6 40 0 M50 320 q20 -6 40 0 M80 400 q20 -6 40 0 M60 480 q20 -6 40 0 M120 560 q20 -6 40 0 M180 620 q20 -6 40 0"/>
-            <path d="M420 660 q20 -6 40 0 M520 672 q20 -6 40 0 M600 656 q20 -6 40 0"/>
-            <path d="M100 120 q20 -6 40 0 M140 200 q20 -6 40 0 M90 290 q20 -6 40 0 M110 370 q20 -6 40 0 M95 450 q20 -6 40 0 M130 520 q20 -6 40 0"/>
+          <!-- ===== SF BAY (west) with natural shoreline ===== -->
+          <path d="M0 0 L246 0
+                   C 250 40, 242 80, 252 120
+                   C 260 152, 246 190, 254 224
+                   C 262 258, 250 292, 258 326
+                   C 264 352, 256 376, 262 400
+                   C 268 424, 258 448, 266 470
+                   C 272 490, 264 508, 272 524
+                   C 278 538, 288 548, 300 554
+                   L 300 700 L 0 700 Z" fill="url(#bay-grad)"/>
+          <!-- estuary: bay to harbor, flowing east -->
+          <path d="M272 524
+                   C 300 540, 340 536, 380 542
+                   C 430 549, 470 540, 520 546
+                   C 570 552, 620 544, 670 552
+                   C 700 557, 730 560, 758 566
+                   L 758 596
+                   C 720 590, 680 588, 640 592
+                   C 590 597, 540 590, 490 596
+                   C 440 601, 390 594, 340 598
+                   C 310 600, 290 594, 276 586
+                   Z" fill="url(#bay-grad)"/>
+          <!-- alameda island in the estuary -->
+          <path d="M340 612
+                   C 390 602, 450 606, 510 610
+                   C 570 614, 630 608, 690 616
+                   C 720 620, 740 628, 748 640
+                   C 730 652, 700 656, 660 654
+                   C 600 651, 540 656, 480 652
+                   C 430 649, 380 652, 350 646
+                   C 336 640, 332 626, 340 612 Z" fill="#f5eeda" stroke="#33302b" stroke-width="2.5"/>
+          <!-- bay farm island + airport -->
+          <path d="M700 640 C 730 634, 770 638, 800 646 C 820 652, 830 664, 820 674 C 790 680, 750 678, 720 670 C 704 664, 696 650, 700 640 Z" fill="#f5eeda" stroke="#33302b" stroke-width="2"/>
+          <path d="M716 656 L800 662" stroke="#33302b" stroke-width="3" stroke-dasharray="10 6" opacity=".6"/>
+          <text x="758" y="690" font-family="Caveat, cursive" font-size="14" fill="#33302b" opacity=".55">OAK airport</text>
+          <!-- water ripples parallel to shore -->
+          <g stroke="#8fbcd4" stroke-width="1.5" fill="none" opacity=".55">
+            <path d="M196 60 C 202 100, 194 140, 202 180 C 208 214, 198 250, 204 286"/>
+            <path d="M148 70 C 154 110, 146 150, 154 190 C 160 224, 150 260, 156 296"/>
+            <path d="M100 80 C 106 120, 98 160, 106 200 C 112 234, 102 270, 108 306"/>
+            <path d="M52 90 C 58 130, 50 170, 58 210 C 64 244, 54 280, 60 316"/>
+            <path d="M204 340 C 210 372, 202 404, 210 436 C 214 458, 208 480, 214 500"/>
+            <path d="M150 360 C 156 392, 148 424, 156 456 C 162 482, 152 504, 158 522"/>
+            <path d="M96 380 C 102 412, 94 444, 102 476 C 108 502, 98 524, 104 542"/>
+            <path d="M330 566 C 370 560, 420 564, 470 560 M540 570 C 590 566, 640 570, 690 576" stroke-width="1.2" opacity=".4"/>
           </g>
-          <!-- sailboat on the bay -->
-          <g transform="translate(120,300)" opacity=".85">
-            <path d="M0 0 L0 -22 L14 0 Z" fill="#faf6ec" stroke="#33302b" stroke-width="1.5"/>
-            <path d="M0 -22 L0 0 L-11 0 Z" fill="#f0b429" stroke="#33302b" stroke-width="1.5"/>
-            <path d="M-16 2 L16 2 L12 6 L-12 6 Z" fill="#33302b"/>
-            <path d="M0 6 q3 4 0 8 M0 6 q-3 4 0 8" stroke="#7fb3cc" stroke-width="1.5" fill="none"/>
+          <!-- sailboat -->
+          <g transform="translate(110,280)" opacity=".9">
+            <path d="M0 0 L0 -24 L15 0 Z" fill="#faf6ec" stroke="#33302b" stroke-width="1.5"/>
+            <path d="M0 -24 L0 0 L-12 0 Z" fill="#f0b429" stroke="#33302b" stroke-width="1.5"/>
+            <path d="M-17 2 L17 2 L13 6 L-13 6 Z" fill="#33302b"/>
+            <path d="M0 6 q3 4 0 8 M0 6 q-3 4 0 8" stroke="#8fbcd4" stroke-width="1.5" fill="none"/>
           </g>
-          <!-- bay bridge to SF -->
-          <g stroke="#5b8fa8" stroke-width="3" fill="none" opacity=".8">
-            <path d="M0 340 L120 336"/>
-            <path d="M120 336 L120 348 M150 336 L150 348 M180 336 L180 348"/>
-            <path d="M120 348 Q150 342 180 348 M150 348 Q180 342 210 348" stroke-width="1.5"/>
+          <!-- container ship heading to port -->
+          <g transform="translate(150,430)" opacity=".85">
+            <path d="M-26 0 L22 0 L18 8 L-22 8 Z" fill="#c0392b" stroke="#33302b" stroke-width="1.5"/>
+            <rect x="-18" y="-8" width="8" height="8" fill="#38bdf8" stroke="#33302b" stroke-width="1"/>
+            <rect x="-8" y="-8" width="8" height="8" fill="#f0b429" stroke="#33302b" stroke-width="1"/>
+            <rect x="2" y="-8" width="8" height="8" fill="#4ade80" stroke="#33302b" stroke-width="1"/>
           </g>
-          <text x="30" y="325" font-family="Caveat, cursive" font-size="16" fill="#5b8fa8">Bay Bridge</text>
-          <!-- oakland landmass -->
-          <path d="M262 0 Q258 60 268 120 Q280 190 258 250 Q240 300 262 350 Q280 400 262 450 Q250 500 268 540 Q282 575 300 596 Q360 570 430 578 Q520 586 590 570 Q660 554 700 566 Q740 578 780 596 Q820 610 850 620 Q880 600 900 560 Q920 510 910 450 Q900 380 915 300 Q925 200 900 120 Q880 60 820 50 Q740 30 650 40 Q560 25 470 35 Q380 20 320 30 Q280 20 262 0 Z"
+          <!-- bay bridge -->
+          <g stroke="#5b8fa8" stroke-width="3.5" fill="none" opacity=".85">
+            <path d="M0 330 L118 326"/>
+            <path d="M118 326 L118 340 M148 326 L148 340 M178 326 L178 340"/>
+            <path d="M118 340 Q148 333 178 340 M148 340 Q178 333 208 340" stroke-width="1.5"/>
+            <path d="M128 326 L128 300 M158 326 L158 298" stroke-width="2"/>
+          </g>
+          <text x="28" y="314" font-family="Caveat, cursive" font-size="15" fill="#5b8fa8">Bay Bridge</text>
+          <!-- ===== OAKLAND landmass ===== -->
+          <path d="M246 0
+                   C 250 40, 242 80, 252 120
+                   C 260 152, 246 190, 254 224
+                   C 262 258, 250 292, 258 326
+                   C 264 352, 256 376, 262 400
+                   C 268 424, 258 448, 266 470
+                   C 272 490, 264 508, 272 524
+                   C 278 538, 288 548, 300 554
+                   C 340 536, 380 542, 430 549
+                   C 480 556, 520 546, 570 552
+                   C 620 558, 670 550, 720 558
+                   C 740 561, 758 566, 758 596
+                   C 758 610, 770 620, 790 622
+                   C 820 624, 850 616, 872 596
+                   C 892 576, 900 540, 896 500
+                   C 892 460, 900 420, 894 380
+                   C 888 340, 896 300, 890 260
+                   C 884 220, 892 180, 884 140
+                   C 878 100, 860 60, 820 44
+                   C 780 28, 720 36, 660 30
+                   C 600 24, 540 32, 480 28
+                   C 420 24, 360 32, 300 26
+                   C 270 22, 250 10, 246 0 Z"
                 fill="#f5eeda" stroke="#33302b" stroke-width="3" stroke-linejoin="round"/>
-          <!-- alameda island -->
-          <path d="M390 640 Q470 620 560 634 Q650 648 700 638 Q690 668 640 676 Q560 686 480 672 Q410 664 390 640 Z"
-                fill="#f5eeda" stroke="#33302b" stroke-width="2.5"/>
           <!-- grid over land -->
-          <path d="M262 0 L262 596 M320 30 L320 590 M380 25 L380 585 M440 30 L440 580 M500 28 L500 578 M560 25 L560 572 M620 30 L620 566 M680 35 L680 560 M740 40 L740 600 M800 45 L800 610 M860 60 L860 620 M262 60 L900 55 M262 130 L905 125 M262 200 L910 195 M262 270 L912 265 M262 340 L915 335 M262 410 L912 405 M262 480 L905 475 M262 540 L890 545"
-                fill="none" stroke="#33302b" stroke-width=".5" opacity=".1"/>
-          <!-- east hills hatching -->
-          <g stroke="#33302b" stroke-width="2" opacity=".35" fill="none">
-            <path d="M880 120 q20 -14 40 -4 M890 190 q22 -12 42 0 M885 260 q20 -10 40 2 M892 330 q22 -12 40 0 M886 400 q20 -10 40 2 M890 470 q22 -12 40 0 M860 540 q20 -10 40 2"/>
+          <path d="M300 26 L300 554 M380 32 L380 548 M460 28 L460 546 M540 24 L540 552 M620 30 L620 558 M700 36 L700 560 M780 44 L780 620 M860 60 L860 600
+                   M246 100 L884 90 M250 180 L888 170 M254 260 L890 250 M258 340 L894 330 M262 420 L896 410 M266 500 L872 590"
+                fill="none" stroke="#33302b" stroke-width=".5" opacity=".09"/>
+          <!-- ===== parks (green) ===== -->
+          <g stroke="#33302b" stroke-width="1.5" opacity=".8">
+            <ellipse cx="838" cy="250" rx="34" ry="46" fill="#cde8c4"/>
+            <ellipse cx="800" cy="308" rx="26" ry="34" fill="#cde8c4"/>
+            <ellipse cx="722" cy="336" rx="22" ry="26" fill="#cde8c4"/>
+            <ellipse cx="540" cy="160" rx="30" ry="18" fill="#cde8c4"/>
+            <ellipse cx="500" cy="252" rx="20" ry="16" fill="#cde8c4"/>
+            <ellipse cx="575" cy="392" rx="40" ry="24" fill="#cde8c4"/>
           </g>
-          <!-- lake merritt -->
-          <path d="M585 330 Q610 318 635 330 Q660 342 655 368 Q650 392 625 398 Q598 404 585 385 Q572 366 585 330 Z"
+          <!-- park tree speckles -->
+          <g fill="#4ade80" opacity=".5">
+            <circle cx="830" cy="235" r="2.5"/><circle cx="845" cy="255" r="2"/><circle cx="835" cy="270" r="2.5"/>
+            <circle cx="795" cy="300" r="2"/><circle cx="806" cy="315" r="2.5"/>
+            <circle cx="720" cy="330" r="2"/><circle cx="728" cy="342" r="2"/>
+            <circle cx="532" cy="155" r="2"/><circle cx="548" cy="165" r="2.5"/>
+            <circle cx="570" cy="385" r="2.5"/><circle cx="585" cy="395" r="2"/><circle cx="560" cy="400" r="2"/>
+          </g>
+          <!-- ===== east hills ===== -->
+          <g stroke="#33302b" stroke-width="2" opacity=".3" fill="none">
+            <path d="M872 100 q22 -14 44 -4 M878 170 q24 -12 46 0 M872 240 q22 -10 44 2 M880 310 q24 -12 44 0 M874 380 q22 -10 44 2 M878 450 q24 -12 44 0 M840 520 q22 -10 44 2"/>
+          </g>
+          <!-- ===== lake merritt (better shape) ===== -->
+          <path d="M588 336
+                   C 606 328, 630 330, 644 342
+                   C 658 354, 662 372, 652 386
+                   C 642 400, 620 404, 602 398
+                   C 584 392, 574 376, 578 360
+                   C 580 350, 582 342, 588 336 Z"
                 fill="#bcd9e8" stroke="#33302b" stroke-width="2.5"/>
-          <path d="M600 355 q14 -5 28 0 M605 375 q14 -5 28 0" stroke="#7fb3cc" stroke-width="1.5" fill="none"/>
+          <path d="M598 358 q12 -5 24 0 M604 378 q12 -5 24 0 M612 344 q10 -4 20 0" stroke="#8fbcd4" stroke-width="1.5" fill="none"/>
           <!-- lake temescal -->
           <ellipse cx="540" cy="160" rx="26" ry="12" fill="#bcd9e8" stroke="#33302b" stroke-width="2"/>
-          <!-- freeways -->
-          <g fill="none" stroke="#c0392b" stroke-width="2.5" stroke-dasharray="8 5" opacity=".75">
-            <path d="M268 300 Q340 340 400 400 Q470 470 530 520 Q600 575 700 590"/>
-            <path d="M450 80 Q500 140 540 210 Q590 290 640 360 Q690 430 760 480 Q800 505 850 520"/>
-            <path d="M430 330 Q440 250 445 80"/>
+          <!-- ===== port cranes ===== -->
+          <g transform="translate(285,395)" opacity=".9">
+            <g stroke="#33302b" stroke-width="2" fill="none">
+              <path d="M0 30 L0 -14 M0 -14 L26 -14 M26 -14 L26 4 M20 -14 L20 8"/>
+              <path d="M-6 30 L34 30 M-6 30 L-6 36 M34 30 L34 36" stroke-width="2.5"/>
+            </g>
+            <rect x="16" y="8" width="9" height="9" fill="#c0392b" stroke="#33302b" stroke-width="1.5"/>
+          </g>
+          <g transform="translate(325,415)" opacity=".9">
+            <g stroke="#33302b" stroke-width="2" fill="none">
+              <path d="M0 30 L0 -14 M0 -14 L26 -14 M26 -14 L26 4 M20 -14 L20 8"/>
+              <path d="M-6 30 L34 30 M-6 30 L-6 36 M34 30 L34 36" stroke-width="2.5"/>
+            </g>
+            <rect x="16" y="8" width="9" height="9" fill="#1d4ed8" stroke="#33302b" stroke-width="1.5"/>
+          </g>
+          <!-- ===== coliseum complex ===== -->
+          <g transform="translate(700,540)">
+            <ellipse cx="0" cy="0" rx="34" ry="22" fill="none" stroke="#33302b" stroke-width="2.5"/>
+            <path d="M-24 -8 Q0 -20 24 -8" stroke="#33302b" stroke-width="2" fill="none"/>
+            <path d="M-18 6 Q0 -2 18 6" stroke="#33302b" stroke-width="1.5" fill="none"/>
+            <circle cx="46" cy="14" r="13" fill="none" stroke="#33302b" stroke-width="2"/>
+            <g fill="#9ca3af" opacity=".5">
+              <circle cx="-30" cy="18" r="1.5"/><circle cx="-20" cy="22" r="1.5"/><circle cx="-8" cy="24" r="1.5"/>
+              <circle cx="6" cy="26" r="1.5"/><circle cx="20" cy="24" r="1.5"/><circle cx="34" cy="28" r="1.5"/>
+            </g>
+          </g>
+          <!-- ===== freeways ===== -->
+          <g fill="none" stroke="#c0392b" stroke-width="2.5" stroke-dasharray="8 5" opacity=".7">
+            <path d="M262 300 C 320 330, 370 370, 420 410 C 480 458, 540 500, 610 530 C 650 547, 690 556, 720 558"/>
+            <path d="M448 60 C 480 120, 520 190, 560 260 C 600 330, 650 400, 710 460 C 750 498, 800 530, 850 545"/>
+            <path d="M432 330 C 438 250, 442 160, 446 70"/>
           </g>
           <!-- international blvd -->
-          <path d="M460 400 Q540 440 620 470 Q700 500 780 520" fill="none" stroke="#33302b" stroke-width="1.8" opacity=".5"/>
-          <!-- BART line -->
-          <g fill="none" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="2 5" opacity=".6">
-            <path d="M450 390 Q560 440 650 470 Q690 485 710 540"/>
+          <path d="M460 400 C 520 430, 590 460, 660 480 C 710 494, 760 508, 800 516" fill="none" stroke="#33302b" stroke-width="1.8" opacity=".45"/>
+          <!-- ===== BART ===== -->
+          <g fill="none" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="2 5" opacity=".55">
+            <path d="M450 390 C 520 420, 580 440, 640 460 C 670 470, 690 500, 700 538"/>
           </g>
-          <!-- labels -->
-          <text x="120" y="350" font-family="Permanent Marker, cursive" font-size="26" fill="#5b8fa8" transform="rotate(-78 120 350)" opacity=".7">SAN FRANCISCO BAY</text>
-          <text x="500" y="672" font-family="Caveat, cursive" font-size="24" fill="#33302b" opacity=".7">Alameda</text>
-          <text x="870" y="100" font-family="Caveat, cursive" font-size="21" fill="#33302b" opacity=".6" transform="rotate(-72 870 100)">THE HILLS</text>
-          <text x="330" y="70" font-family="Caveat, cursive" font-size="19" fill="#33302b" opacity=".5">to Berkeley</text>
-          <text x="840" y="640" font-family="Caveat, cursive" font-size="19" fill="#33302b" opacity=".5">to San Leandro</text>
-          <text x="760" y="690" font-family="Permanent Marker, cursive" font-size="40" fill="#33302b" opacity=".85" transform="rotate(-2 760 690)">OAKLAND</text>
+          <g fill="#1d4ed8" opacity=".7">
+            <circle cx="450" cy="390" r="3.5"/><circle cx="610" cy="428" r="3.5"/><circle cx="660" cy="462" r="3.5"/><circle cx="700" cy="538" r="3.5"/>
+          </g>
+          <!-- ===== labels ===== -->
+          <text x="105" y="345" font-family="Permanent Marker, cursive" font-size="24" fill="#5b8fa8" transform="rotate(-78 105 345)" opacity=".65">SAN FRANCISCO BAY</text>
+          <text x="500" y="676" font-family="Caveat, cursive" font-size="22" fill="#33302b" opacity=".65">Alameda</text>
+          <text x="868" y="95" font-family="Caveat, cursive" font-size="19" fill="#33302b" opacity=".5" transform="rotate(-72 868 95)">THE HILLS</text>
+          <text x="330" y="62" font-family="Caveat, cursive" font-size="18" fill="#33302b" opacity=".45">to Berkeley</text>
+          <text x="830" y="648" font-family="Caveat, cursive" font-size="18" fill="#33302b" opacity=".45">to San Leandro</text>
+          <!-- neighborhood labels -->
+          <g font-family="Caveat, cursive" font-size="14" fill="#33302b" opacity=".5">
+            <text x="560" y="205">Rockridge</text>
+            <text x="775" y="270">Montclair</text>
+            <text x="745" y="425">Laurel</text>
+            <text x="425" y="425">Chinatown</text>
+            <text x="320" y="370">West Oakland</text>
+            <text x="565" y="418">Grand Lake</text>
+            <text x="712" y="352">Dimond</text>
+            <text x="590" y="452">San Antonio</text>
+          </g>
           <!-- street labels -->
-          <text x="560" y="445" font-family="Caveat, cursive" font-size="15" fill="#33302b" opacity=".55" transform="rotate(18 560 445)">International Blvd</text>
-          <text x="330" y="470" font-family="Caveat, cursive" font-size="15" fill="#c0392b" opacity=".6" transform="rotate(38 330 470)">I-880</text>
-          <text x="560" y="240" font-family="Caveat, cursive" font-size="15" fill="#c0392b" opacity=".6" transform="rotate(42 560 240)">I-580</text>
-          <text x="415" y="200" font-family="Caveat, cursive" font-size="15" fill="#c0392b" opacity=".6" transform="rotate(-88 415 200)">I-980</text>
-          <text x="530" y="490" font-family="Caveat, cursive" font-size="14" fill="#1d4ed8" opacity=".7" transform="rotate(24 530 490)">BART</text>
-          <!-- "you are here" style home burst on the Eastside -->
+          <text x="560" y="445" font-family="Caveat, cursive" font-size="14" fill="#33302b" opacity=".5" transform="rotate(14 560 445)">International Blvd</text>
+          <text x="330" y="470" font-family="Caveat, cursive" font-size="14" fill="#c0392b" opacity=".55" transform="rotate(36 330 470)">I-880</text>
+          <text x="560" y="240" font-family="Caveat, cursive" font-size="14" fill="#c0392b" opacity=".55" transform="rotate(42 560 240)">I-580</text>
+          <text x="415" y="200" font-family="Caveat, cursive" font-size="14" fill="#c0392b" opacity=".55" transform="rotate(-88 415 200)">I-980</text>
+          <text x="530" y="490" font-family="Caveat, cursive" font-size="13" fill="#1d4ed8" opacity=".6" transform="rotate(22 530 490)">BART</text>
+          <!-- title cartouche -->
+          <g transform="translate(760,690)">
+            <rect x="-130" y="-34" width="260" height="40" rx="6" fill="#faf6ec" stroke="#33302b" stroke-width="2" opacity=".95"/>
+            <text x="0" y="-8" font-family="Permanent Marker, cursive" font-size="26" fill="#33302b" text-anchor="middle" transform="rotate(-1.5 0 -8)">OAKLAND</text>
+          </g>
+          <!-- home starburst on the Eastside -->
           <g transform="translate(770,490)" opacity=".9">
             <path d="M0 -26 L6 -8 L25 -8 L10 4 L15 22 L0 11 L-15 22 L-10 4 L-25 -8 L-6 -8 Z" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="4 3"/>
           </g>
@@ -1065,7 +1197,7 @@
         <path class="fl" style="--d:1.6s" fill="#f0b429" stroke="#92400e" stroke-width="1.5" d="M39 545 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0 M61 545 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0 M83 545 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0 M105 545 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0 M127 545 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0 M149 545 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0 M171 545 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0"/>
         <path class="st" style="--d:1.65s" pathLength="100" stroke="#92400e" stroke-width="2" d="M44 550 L44 560 M66 550 L66 560 M88 550 L88 560 M110 550 L110 560 M132 550 L132 560 M154 550 L154 560 M176 550 L176 560"/>
         <path class="fl" style="--d:1.7s" fill="#92400e" d="M38 560 h12 v4 h-12 Z M60 560 h12 v4 h-12 Z M82 560 h12 v4 h-12 Z M104 560 h12 v4 h-12 Z M126 560 h12 v4 h-12 Z M148 560 h12 v4 h-12 Z M170 560 h12 v4 h-12 Z"/>
-        <text class="fl" style="--d:1.75s" x="110" y="590" font-family="Permanent Marker, cursive" font-size="15" fill="#1d4ed8" text-anchor="middle" transform="rotate(-3 110 590)">7Ã— NBA CHAMPS</text>
+        <text class="fl" style="--d:1.75s" x="110" y="590" font-family="Permanent Marker, cursive" font-size="15" fill="#1d4ed8" text-anchor="middle" transform="rotate(-3 110 590)">7× NBA CHAMPS</text>
         <path class="fl" style="--d:1.8s" fill="#38bdf8" d="M60 630 l13 7 -7 13 -13 -7 Z"/>
         <path class="fl" style="--d:1.85s" fill="#f0b429" d="M150 640 l12 7 -7 12 -12 -7 Z"/>
         <!-- pirate right margin (click me) -->
@@ -1109,7 +1241,7 @@
         <path class="st" style="--d:2.56s" pathLength="100" stroke="#33302b" stroke-width="1.5" d="M1041 585 h8 M1076 585 h8 M1111 585 h8"/>
         <path class="st" style="--d:2.58s" pathLength="100" stroke="#33302b" stroke-width="2" d="M1045 591 L1045 608 M1080 591 L1080 608 M1115 591 L1115 608"/>
         <path class="fl" style="--d:2.6s" fill="#33302b" d="M1039 608 h12 v4 h-12 Z M1074 608 h12 v4 h-12 Z M1109 608 h12 v4 h-12 Z"/>
-        <text class="fl" style="--d:2.65s" x="1080" y="640" font-family="Permanent Marker, cursive" font-size="15" fill="#33302b" text-anchor="middle" transform="rotate(-3 1080 640)">3Ã— SUPER BOWL</text>
+        <text class="fl" style="--d:2.65s" x="1080" y="640" font-family="Permanent Marker, cursive" font-size="15" fill="#33302b" text-anchor="middle" transform="rotate(-3 1080 640)">3× SUPER BOWL</text>
         <!-- Just Win Baby blackletter bottom band -->
         <text class="fl" style="--d:2.9s" x="600" y="678" font-family="UnifrakturMaguntia, serif" font-size="44" fill="#33302b" stroke="#ffffff" stroke-width="1" text-anchor="middle" transform="rotate(-1.5 600 678)">Just Win Baby</text>
         <path class="st" style="--d:3s" pathLength="100" stroke="#9ca3af" stroke-width="3" d="M420 660 v12 M414 666 h12 M780 660 v12 M774 666 h12"/>
@@ -1126,7 +1258,7 @@
       </div>
       <div class="text">
         <h2>Town Teams</h2>
-        <p class="sub">Golden State Warriors Â· Las Vegas Raiders — both of them still Oakland to me</p>
+        <p class="sub">Golden State Warriors · Las Vegas Raiders — both of them still Oakland to me</p>
         <p class="blurb">
           I came up watching Steph Curry rewrite basketball from Oracle Arena — the whole
           building in Oakland shaking every time he pulled up from the logo. Four rings,
@@ -1327,7 +1459,7 @@
       <div class="photo"><img src="messi.webp" alt="Lionel Messi" loading="lazy"></div>
       <div class="text">
         <h2>Lionel "La Pulga" Messi</h2>
-        <p class="sub"><span class="count" data-count="8">8</span>Ã— Ballon d'Or winner Â· Forward Â· Argentina Â· Inter Miami CF (#10)</p>
+        <p class="sub"><span class="count" data-count="8">8</span>× Ballon d'Or winner · Forward · Argentina · Inter Miami CF (#10)</p>
         <p class="blurb">Widely regarded as the greatest footballer of all time, famous for extraordinary dribbling, playmaking, goalscoring, and vision.</p>
         <ul>
           <li>2004–2021 — Barcelona: <span class="count" data-count="672">672</span> goals, <span class="count" data-count="10">10</span> La Liga titles, <span class="count" data-count="4">4</span> UEFA Champions League trophies</li>
@@ -1487,7 +1619,7 @@
       <div class="photo"><img src="ilia.webp" alt="Ilia Topuria" loading="lazy"></div>
       <div class="text">
         <h2>Ilia "El Matador" Topuria</h2>
-        <p class="sub">Former two-division UFC champion Â· <span class="count" data-count="17">17</span>-1 Â· Georgian-Spanish Â· Lightweight</p>
+        <p class="sub">Former two-division UFC champion · <span class="count" data-count="17">17</span>-1 · Georgian-Spanish · Lightweight</p>
         <p class="blurb">One of the UFC's most accomplished modern fighters, known for explosive boxing, knockout power, Brazilian jiu-jitsu, and confidence.</p>
         <ul>
           <li>2024 — Knocked out Alexander Volkanovski to win the UFC featherweight championship</li>
@@ -1740,7 +1872,7 @@
   <button class="game-close" aria-label="Close game">&#10005;</button>
   <h3 class="game-title">PENALTY SHOOTOUT</h3>
   <canvas id="penaltyCanvas" width="800" height="500"></canvas>
-  <p class="game-hint">drag from the ball to aim, release to shoot — 5 shots</p>
+  <p class="game-hint">drag from the ball to shoot, then pick a zone to dive — beat the AI over 5 rounds</p>
 </div>
 <div class="game-overlay" id="game-striker">
   <button class="game-close" aria-label="Close game">&#10005;</button>
@@ -1876,21 +2008,6 @@
     if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(cur + 1); }
     else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); go(cur - 1); }
   });
-
-  document.addEventListener('wheel', e => {
-    if (animating || document.body.classList.contains('game-open')) return;
-    const front = pages[cur].querySelector('.face.front');
-    if (front.scrollHeight > front.clientHeight) {
-      const atTop = front.scrollTop <= 0;
-      const atBottom = front.scrollTop + front.clientHeight >= front.scrollHeight - 1;
-      if (!(atTop && e.deltaY < 0) && !(atBottom && e.deltaY > 0)) return;
-    }
-    e.preventDefault();
-    const now = performance.now();
-    if (now - accumT > 250) accum = 0;
-    accumT = now; accum += e.deltaY;
-    if (Math.abs(accum) > 60) go(cur + (accum > 0 ? 1 : -1));
-  }, { passive: false });
 
   let tx = 0, ty = 0;
   book.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
@@ -2800,108 +2917,388 @@
     };
   })();
 
-  // ===== game 2: penalty shootout =====
+  // ===== game 2: penalty shootout vs AI (shoot + keep) =====
   const Penalty = (function(){
     const cv = document.getElementById('penaltyCanvas');
     if (!cv) return { start(){}, stop(){} };
     const g = cv.getContext('2d');
     const W = 800, H = 500;
+    const GX1 = 180, GX2 = 620, GY = 210, GT = 70;
+    const COLS = 3, ROWS = 2;
     let raf = null, running = false;
-    let shots, goals, phase, ball, keeper, aim, msg, msgT, result;
-    const GX1 = 180, GX2 = 620, GY = 210;
+    let phase, round, youScore, aiScore, youShots, aiShots, suddenDeath;
+    let ball, keeper, aim, msg, msgT, t, crowd, crowdExcite, netRipple, particles;
+    let aiTarget, aiShootZone, yourDive, diveT, shooter, shooterT;
+
+    function zoneOf(x, y) {
+      const col = Math.max(0, Math.min(2, Math.floor((x - GX1) / ((GX2 - GX1) / COLS))));
+      const row = Math.max(0, Math.min(1, Math.floor((y - GT) / ((GY - GT) / ROWS))));
+      return col + row * 3;
+    }
+    function zoneCenter(z) {
+      const col = z % 3, row = Math.floor(z / 3);
+      return { x: GX1 + (col + .5) * (GX2 - GX1) / 3, y: GT + (row + .5) * (GY - GT) / 2 };
+    }
     function reset() {
-      shots = 0; goals = 0; phase = 'aim'; result = '';
-      ball = { x: 400, y: 430, tx: 400, ty: 130, t: 0, flying: false };
-      keeper = { x: 400, dive: 0, t: 0 };
-      msg = ''; msgT = 0;
+      phase = 'intro'; round = 1; youScore = 0; aiScore = 0;
+      youShots = []; aiShots = []; suddenDeath = false;
+      msg = ''; msgT = 9999; t = 0; crowdExcite = 0; netRipple = 0; particles = [];
+      ball = { x: 400, y: 430, tx: 400, ty: 130, t: 0, flying: false, rot: 0 };
+      keeper = { x: 400, dive: 0, t: 0, zone: 4 };
+      shooter = { t: 0 };
+      makeCrowd();
+    }
+    function makeCrowd() {
+      crowd = [];
+      for (let row = 0; row < 4; row++) {
+        for (let i = 0; i < 34; i++) {
+          crowd.push({
+            x: 12 + i * 23.5 + (Math.random() * 6 - 3),
+            y: 18 + row * 15 + (Math.random() * 4 - 2),
+            r: 4 + Math.random() * 2,
+            c: ['#c0392b', '#f0b429', '#38bdf8', '#4ade80', '#a78bfa', '#fb923c', '#d9559c'][Math.floor(Math.random() * 7)],
+            ph: Math.random() * 7
+          });
+        }
+      }
+    }
+    function beginRound() {
+      phase = 'you-aim';
+      ball = { x: 400, y: 430, tx: 400, ty: 130, t: 0, flying: false, rot: 0 };
+      keeper = { x: 400, dive: 0, t: 0, zone: 4 };
+      aim = null; msg = ''; msgT = 0;
     }
     function shoot(tx, ty) {
-      ball.tx = Math.max(GX1 + 20, Math.min(GX2 - 20, tx));
-      ball.ty = Math.max(70, Math.min(GY - 10, ty));
-      ball.t = 0; ball.flying = true; phase = 'fly';
-      // keeper AI: 55% random dive, 45% reads the shot
-      const reads = Math.random() < .45;
-      const target = reads ? ball.tx : (GX1 + 40 + Math.random() * (GX2 - GX1 - 80));
-      keeper.dive = target; keeper.t = 0;
+      ball.tx = Math.max(GX1 - 30, Math.min(GX2 + 30, tx));
+      ball.ty = Math.max(30, Math.min(GY + 10, ty));
+      ball.t = 0; ball.flying = true; phase = 'you-fly';
+      // AI keeper: reads your shot with rising probability per round
+      const readP = Math.min(.7, .28 + (round - 1) * .09);
+      const reads = Math.random() < readP;
+      const tz = zoneOf(ball.tx, ball.ty);
+      let kz;
+      if (reads) kz = tz;
+      else {
+        // sometimes guesses adjacent zone
+        const adj = [tz - 1, tz + 1, tz - 3, tz + 3].filter(z => z >= 0 && z < 6);
+        kz = Math.random() < .5 && adj.length ? adj[Math.floor(Math.random() * adj.length)] : Math.floor(Math.random() * 6);
+      }
+      keeper.zone = kz;
+      keeper.dive = zoneCenter(kz).x;
+      keeper.t = 0;
+    }
+    function resolveYourShot() {
+      const inFrame = ball.tx > GX1 + 6 && ball.tx < GX2 - 6 && ball.ty > GT + 6 && ball.ty < GY - 4;
+      const hitPost = !inFrame && ball.tx > GX1 - 14 && ball.tx < GX2 + 14 && ball.ty > GT - 14 && ball.ty < GY;
+      const tz = zoneOf(ball.tx, ball.ty);
+      const saved = inFrame && keeper.zone === tz;
+      if (saved) { msg = 'SAVED!'; youShots.push(false); }
+      else if (!inFrame && !hitPost) { msg = 'WIDE!'; youShots.push(false); }
+      else if (hitPost) { msg = 'OFF THE POST!'; youShots.push(false); }
+      else { youScore++; msg = 'GOOOAL!'; youShots.push(true); netRipple = 1; crowdExcite = 1; confetti(); }
+      msgT = 80; phase = 'you-result';
+    }
+    function beginKeep() {
+      phase = 'ai-windup';
+      ball = { x: 400, y: 430, tx: 400, ty: 130, t: 0, flying: false, rot: 0 };
+      keeper = { x: 400, dive: 0, t: 0, zone: -1 };
+      yourDive = -1; diveT = 0; shooterT = 0;
+      // AI picks target: corners weighted, small chance to miss frame
+      const corners = [0, 2, 3, 5];
+      const corner = corners[Math.floor(Math.random() * corners.length)];
+      const missChance = Math.max(.05, .18 - round * .025);
+      if (Math.random() < missChance) {
+        // wide shot
+        const wide = Math.random() < .5 ? GX1 - 25 - Math.random() * 20 : GX2 + 25 + Math.random() * 20;
+        aiTarget = { x: wide, y: GT + 30 + Math.random() * 80 };
+      } else {
+        const zc = zoneCenter(corner);
+        aiTarget = { x: zc.x + (Math.random() * 40 - 20), y: zc.y + (Math.random() * 20 - 10) };
+      }
+      aiShootZone = zoneOf(aiTarget.x, aiTarget.y);
+      msg = 'DEFEND YOUR GOAL'; msgT = 0;
+    }
+    function aiKick() {
+      ball.tx = aiTarget.x; ball.ty = aiTarget.y;
+      ball.t = 0; ball.flying = true; phase = 'ai-fly';
+    }
+    function resolveAiShot() {
+      const inFrame = ball.tx > GX1 + 6 && ball.tx < GX2 - 6 && ball.ty > GT + 6 && ball.ty < GY - 4;
+      const tz = zoneOf(ball.tx, ball.ty);
+      const saved = inFrame && yourDive === tz;
+      if (saved) { msg = 'WHAT A SAVE!'; aiShots.push(false); crowdExcite = 1; }
+      else if (!inFrame) { msg = 'AI MISSES!'; aiShots.push(false); }
+      else { aiScore++; msg = 'AI SCORES'; aiShots.push(true); }
+      msgT = 80; phase = 'ai-result';
+    }
+    function endRoundCheck() {
+      const yN = youShots.length, aN = aiShots.length;
+      const yLeft = Math.max(0, 5 - yN), aLeft = Math.max(0, 5 - aN);
+      if (!suddenDeath) {
+        if (youScore > aiScore + aLeft || aiScore > youScore + yLeft) { gameOver(); return true; }
+        if (yN >= 5 && aN >= 5) {
+          if (youScore !== aiScore) { gameOver(); return true; }
+          suddenDeath = true; msg = 'SUDDEN DEATH'; msgT = 90;
+        }
+      } else if (yN >= 5 && aN >= 5 && yN === aN && youShots[yN-1] !== undefined) {
+        const lastY = youShots[yN-1], lastA = aiShots[aN-1];
+        if (lastY !== lastA) { gameOver(); return true; }
+      }
+      return false;
+    }
+    function gameOver() {
+      phase = 'over';
+      const won = youScore > aiScore;
+      msg = won ? 'YOU WIN!' : 'AI WINS';
+      msgT = 9999;
+      if (won) { confetti(); crowdExcite = 1; }
+    }
+    function confetti() {
+      for (let i = 0; i < 24; i++) particles.push({
+        x: 400 + (Math.random() * 200 - 100), y: 150,
+        vx: (Math.random() - .5) * 5, vy: -Math.random() * 4 - 1,
+        grav: .12, life: 1, decay: .012, rot: Math.random() * 7, vr: (Math.random() - .5) * .3,
+        w: 4 + Math.random() * 4, h: 6 + Math.random() * 5,
+        color: ['#ef4444', '#f0b429', '#38bdf8', '#4ade80', '#d9559c'][Math.floor(Math.random() * 5)]
+      });
     }
     function step() {
-      if (ball.flying) {
-        ball.t += .045;
+      t++;
+      if (crowdExcite > 0) crowdExcite -= .012;
+      if (netRipple > 0) netRipple -= .04;
+      particles = particles.filter(p => p.life > 0);
+      particles.forEach(p => { p.life -= p.decay; p.x += p.vx; p.y += p.vy; p.vy += p.grav; p.rot += p.vr; });
+      if (msgT > 0 && msgT < 9000) msgT--;
+      if (phase === 'you-fly' || phase === 'ai-fly') {
+        ball.t += .05;
         const p = Math.min(1, ball.t);
         ball.x = 400 + (ball.tx - 400) * p;
-        ball.y = 430 + (ball.ty - 430) * p - Math.sin(p * Math.PI) * 60;
-        keeper.t = Math.min(1, keeper.t + .06);
+        ball.y = 430 + (ball.ty - 430) * p - Math.sin(p * Math.PI) * 55;
+        ball.rot += .3;
+        keeper.t = Math.min(1, keeper.t + .07);
         keeper.x = 400 + (keeper.dive - 400) * keeper.t;
         if (p >= 1) {
           ball.flying = false;
-          const saved = Math.abs(ball.tx - keeper.x) < 55 && Math.abs(ball.ty - 160) < 90;
-          if (saved) { msg = 'SAVED!'; }
-          else { goals++; msg = 'GOOOAL!'; if (goals >= 3) earnStamp('penalty'); }
-          shots++; msgT = 80; phase = 'result';
+          if (phase === 'you-fly') resolveYourShot();
+          else resolveAiShot();
         }
       }
-      if (phase === 'result' && msgT <= 0) {
-        if (shots >= 5) { result = goals + ' / 5 — ' + (goals >= 4 ? 'CLINICAL' : goals >= 2 ? 'SOLID' : 'KEEP HIM ON THE BENCH'); phase = 'over'; }
-        else { ball = { x: 400, y: 430, tx: 400, ty: 130, t: 0, flying: false }; keeper.x = 400; phase = 'aim'; }
+      if (phase === 'ai-windup') {
+        shooterT++;
+        if (shooterT === 70) aiKick();
       }
-      if (msgT > 0) msgT--;
+      if (phase === 'you-result' && msgT <= 0) {
+        if (endRoundCheck()) return;
+        beginKeep();
+      }
+      if (phase === 'ai-result' && msgT <= 0) {
+        if (endRoundCheck()) return;
+        round++;
+        beginRound();
+      }
+      if (phase === 'intro' && msgT <= 0) beginRound();
     }
-    function draw() {
-      g.clearRect(0, 0, W, H);
-      // grass
-      g.fillStyle = '#e8f0d8'; g.fillRect(0, 0, W, H);
-      g.strokeStyle = '#b8cc9a'; g.lineWidth = 2;
-      for (let i = 0; i < 6; i++) { g.beginPath(); g.moveTo(0, 60 + i * 70); g.lineTo(W, 60 + i * 70); g.stroke(); }
-      // goal frame
-      g.strokeStyle = '#33302b'; g.lineWidth = 6;
-      g.strokeRect(GX1, 70, GX2 - GX1, GY - 70);
-      g.beginPath(); g.moveTo(GX1, GY); g.lineTo(GX2, GY); g.stroke();
+    function drawStadium() {
+      // night sky
+      g.fillStyle = '#1a2233'; g.fillRect(0, 0, W, 60);
+      // crowd stands
+      crowd.forEach(p => {
+        const jump = crowdExcite > 0 ? Math.abs(Math.sin(t * .2 + p.ph)) * 5 * crowdExcite : 0;
+        g.fillStyle = p.c;
+        g.beginPath(); g.arc(p.x, p.y - jump, p.r, 0, 7); g.fill();
+      });
+      // stand front + ad boards
+      g.fillStyle = '#2d3a4f'; g.fillRect(0, 76, W, 14);
+      g.fillStyle = '#faf6ec'; g.font = '11px "Space Grotesk", Arial'; g.textAlign = 'center';
+      g.fillText('THE TOWN', 130, 87); g.fillText('EASTSIDE', 330, 87);
+      g.fillText('OAKLAND', 530, 87); g.fillText('JUST WIN BABY', 720, 87);
+      g.textAlign = 'left';
+      // floodlight glow
+      g.fillStyle = 'rgba(255,250,220,.06)';
+      g.beginPath(); g.moveTo(80, 60); g.lineTo(300, 210); g.lineTo(100, 210); g.closePath(); g.fill();
+      g.beginPath(); g.moveTo(720, 60); g.lineTo(700, 210); g.lineTo(500, 210); g.closePath(); g.fill();
+      // pitch with mow stripes
+      for (let i = 0; i < 8; i++) {
+        g.fillStyle = i % 2 ? '#3e7d3a' : '#489243';
+        g.fillRect(0, 90 + i * 51, W, 51);
+      }
+      // penalty box lines
+      g.strokeStyle = 'rgba(250,246,236,.8)'; g.lineWidth = 3;
+      g.strokeRect(230, 210, 340, 190);
+      g.beginPath(); g.arc(400, 400, 60, Math.PI, 0); g.stroke();
+      g.beginPath(); g.arc(400, 430, 4, 0, 7); g.fillStyle = 'rgba(250,246,236,.9)'; g.fill();
+    }
+    function drawGoal() {
       // net
-      g.lineWidth = 1; g.strokeStyle = 'rgba(51,48,43,.35)';
-      for (let x = GX1; x <= GX2; x += 22) { g.beginPath(); g.moveTo(x, 70); g.lineTo(x, GY); g.stroke(); }
-      for (let y = 70; y <= GY; y += 18) { g.beginPath(); g.moveTo(GX1, y); g.lineTo(GX2, y); g.stroke(); }
-      // keeper
-      g.fillStyle = '#38bdf8';
-      g.fillRect(keeper.x - 22, 120, 44, 80);
-      g.fillStyle = '#f0b429';
-      g.beginPath(); g.arc(keeper.x, 108, 16, 0, 7); g.fill();
-      g.strokeStyle = '#33302b'; g.lineWidth = 2.5; g.stroke();
-      // ball
-      g.fillStyle = '#ffffff'; g.beginPath(); g.arc(ball.x, ball.y, 15, 0, 7); g.fill();
+      g.strokeStyle = 'rgba(250,246,236,.5)'; g.lineWidth = 1;
+      const rip = netRipple > 0 ? Math.sin(netRipple * 20) * 6 * netRipple : 0;
+      for (let x = GX1; x <= GX2; x += 22) {
+        g.beginPath(); g.moveTo(x, GT); g.lineTo(x + rip, GY); g.stroke();
+      }
+      for (let y = GT; y <= GY; y += 16) {
+        g.beginPath(); g.moveTo(GX1, y); g.lineTo(GX2, y + rip * .5); g.stroke();
+      }
+      // posts + crossbar
+      g.strokeStyle = '#faf6ec'; g.lineWidth = 7; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(GX1, GY); g.lineTo(GX1, GT); g.lineTo(GX2, GT); g.lineTo(GX2, GY); g.stroke();
+    }
+    function drawKeeper() {
+      const kx = keeper.x, ky = 160;
+      const diving = keeper.t > 0 && keeper.t < 1;
+      g.save();
+      g.translate(kx, ky);
+      if (diving) g.rotate((keeper.dive > 400 ? 1 : -1) * keeper.t * 1.2);
+      // body
+      g.strokeStyle = '#f0b429'; g.lineWidth = 7; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(0, 0); g.lineTo(0, 26); g.stroke();
+      // arms spread
+      g.lineWidth = 5;
+      g.beginPath(); g.moveTo(0, 4); g.lineTo(-16, -6); g.moveTo(0, 4); g.lineTo(16, -6); g.stroke();
+      // gloves
+      g.fillStyle = '#c0392b';
+      g.beginPath(); g.arc(-17, -8, 6, 0, 7); g.arc(17, -8, 6, 0, 7); g.fill();
+      // head
+      g.fillStyle = '#fcd9b8';
+      g.beginPath(); g.arc(0, -10, 8, 0, 7); g.fill();
+      g.restore();
+    }
+    function drawShooter() {
+      if (phase !== 'ai-windup' && phase !== 'ai-fly') return;
+      const run = Math.min(1, shooterT / 70);
+      const sx = 400 - run * 60, sy = 430;
+      g.save();
+      g.translate(sx, sy);
+      const lean = run * .3;
+      g.rotate(lean);
+      g.strokeStyle = '#38bdf8'; g.lineWidth = 7; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -28); g.stroke();
+      g.lineWidth = 5;
+      g.beginPath(); g.moveTo(0, -24); g.lineTo(-12, -34); g.moveTo(0, -24); g.lineTo(12, -34); g.stroke();
+      g.beginPath(); g.moveTo(0, -4); g.lineTo(-10, 8); g.moveTo(0, -4); g.lineTo(10, 8); g.stroke();
+      g.fillStyle = '#fcd9b8';
+      g.beginPath(); g.arc(0, -38, 8, 0, 7); g.fill();
+      g.restore();
+    }
+    function drawZones() {
+      if (phase !== 'ai-windup' && phase !== 'ai-fly') return;
+      g.strokeStyle = 'rgba(250,246,236,.5)'; g.lineWidth = 2; g.setLineDash([6, 6]);
+      for (let z = 0; z < 6; z++) {
+        const col = z % 3, row = Math.floor(z / 3);
+        const zx = GX1 + col * (GX2 - GX1) / 3, zy = GT + row * (GY - GT) / 2;
+        g.strokeRect(zx + 3, zy + 3, (GX2 - GX1) / 3 - 6, (GY - GT) / 2 - 6);
+        if (yourDive === z) {
+          g.fillStyle = 'rgba(240,180,41,.3)';
+          g.fillRect(zx + 3, zy + 3, (GX2 - GX1) / 3 - 6, (GY - GT) / 2 - 6);
+        }
+      }
+      g.setLineDash([]);
+    }
+    function drawBall() {
+      // shadow
+      const hgt = Math.max(0, 1 - (ball.y - 130) / 300);
+      g.fillStyle = 'rgba(0,0,0,' + (.25 - hgt * .15) + ')';
+      g.beginPath(); g.ellipse(ball.x, Math.min(445, ball.y + 15 + hgt * 10), 14 - hgt * 4, 5, 0, 0, 7); g.fill();
+      g.save();
+      g.translate(ball.x, ball.y);
+      g.rotate(ball.rot);
+      g.fillStyle = '#ffffff'; g.beginPath(); g.arc(0, 0, 15, 0, 7); g.fill();
       g.strokeStyle = '#33302b'; g.lineWidth = 2; g.stroke();
-      g.beginPath(); g.arc(ball.x, ball.y, 6, 0, 7); g.stroke();
-      // aim arrow
-      if (phase === 'aim' && aim) {
+      g.beginPath(); g.arc(0, 0, 6, 0, 7); g.stroke();
+      g.beginPath(); g.moveTo(-13, -6); g.lineTo(-6, -2); g.moveTo(13, -6); g.lineTo(6, -2);
+      g.moveTo(-13, 6); g.lineTo(-6, 2); g.moveTo(13, 6); g.lineTo(6, 2); g.stroke();
+      g.restore();
+    }
+    function drawAim() {
+      if (phase === 'you-aim' && aim) {
         g.strokeStyle = '#c0392b'; g.lineWidth = 3; g.setLineDash([8, 6]);
         g.beginPath(); g.moveTo(400, 430); g.lineTo(aim.x, aim.y); g.stroke();
         g.setLineDash([]);
+        // power ring
+        const d = Math.hypot(aim.x - 400, aim.y - 430);
+        g.strokeStyle = 'rgba(192,57,43,.6)'; g.lineWidth = 4;
+        g.beginPath(); g.arc(400, 430, 26, -Math.PI/2, -Math.PI/2 + Math.min(1, d / 300) * Math.PI * 2); g.stroke();
       }
-      // hud
-      g.fillStyle = '#33302b'; g.font = '24px "Permanent Marker", cursive';
-      g.fillText('goals: ' + goals + ' / ' + shots, 30, 44);
+    }
+    function drawHUD() {
+      // scoreboard: 5 dots per side
+      g.fillStyle = '#faf6ec'; g.font = '20px "Permanent Marker", cursive';
+      g.fillText('YOU', 30, 40);
+      g.fillText('AI', 30, 66);
+      for (let i = 0; i < Math.max(5, youShots.length); i++) {
+        const res = youShots[i];
+        g.beginPath(); g.arc(100 + i * 24, 34, 8, 0, 7);
+        g.fillStyle = res === undefined ? 'rgba(250,246,236,.25)' : res ? '#4ade80' : '#ef4444';
+        g.fill();
+        const resA = aiShots[i];
+        g.beginPath(); g.arc(100 + i * 24, 60, 8, 0, 7);
+        g.fillStyle = resA === undefined ? 'rgba(250,246,236,.25)' : resA ? '#ef4444' : '#4ade80';
+        g.fill();
+      }
+      g.fillStyle = '#faf6ec'; g.font = '17px "Permanent Marker", cursive';
+      g.textAlign = 'right';
+      g.fillText((suddenDeath ? 'SUDDEN DEATH' : 'ROUND ' + Math.min(round, 5) + '/5'), W - 30, 40);
+      g.fillText(youScore + ' - ' + aiScore, W - 30, 66);
+      g.textAlign = 'left';
+      if (phase === 'you-aim' && msgT <= 0) {
+        g.fillStyle = 'rgba(250,246,236,.85)'; g.font = '19px "Permanent Marker", cursive';
+        g.fillText('YOUR SHOT — drag from the ball', 250, 480);
+      }
+      if (phase === 'ai-windup' && msgT <= 0) {
+        g.fillStyle = 'rgba(250,246,236,.85)'; g.font = '19px "Permanent Marker", cursive';
+        g.fillText('PICK A ZONE TO DIVE', 300, 480);
+      }
       if (msgT > 0) {
-        g.font = '40px "Permanent Marker", cursive'; g.fillStyle = '#c0392b';
-        g.save(); g.translate(400, 300); g.rotate(-.05);
+        g.font = '38px "Permanent Marker", cursive'; g.fillStyle = '#faf6ec';
+        g.save(); g.translate(400, 300); g.rotate(-.04);
         g.globalAlpha = Math.min(1, msgT / 25);
-        g.fillText(msg, -g.measureText(msg).width / 2, 0); g.restore();
+        g.fillText(msg, -g.measureText(msg).width / 2, 0);
+        g.restore();
       }
       if (phase === 'over') {
-        g.fillStyle = 'rgba(250,246,236,.88)'; g.fillRect(150, 200, 500, 110);
-        g.strokeStyle = '#c0392b'; g.lineWidth = 3; g.strokeRect(150, 200, 500, 110);
-        g.fillStyle = '#33302b'; g.font = '30px "Permanent Marker", cursive';
-        g.fillText(result, 400 - g.measureText(result).width / 2, 250);
-        g.font = '19px "Permanent Marker", cursive'; g.fillStyle = '#c0392b';
-        const hint = 'tap anywhere to play again';
-        g.fillText(hint, 400 - g.measureText(hint).width / 2, 288);
+        g.fillStyle = 'rgba(26,34,51,.8)'; g.fillRect(180, 180, 440, 150);
+        g.strokeStyle = '#f0b429'; g.lineWidth = 3; g.strokeRect(180, 180, 440, 150);
+        g.fillStyle = '#faf6ec'; g.font = '34px "Permanent Marker", cursive'; g.textAlign = 'center';
+        g.fillText(msg, 400, 235);
+        g.font = '18px "Permanent Marker", cursive'; g.fillStyle = '#f0b429';
+        g.fillText('tap anywhere for a rematch', 400, 285);
+        g.textAlign = 'left';
       }
+      if (phase === 'intro') {
+        g.fillStyle = 'rgba(26,34,51,.8)'; g.fillRect(180, 180, 440, 150);
+        g.strokeStyle = '#f0b429'; g.lineWidth = 3; g.strokeRect(180, 180, 440, 150);
+        g.fillStyle = '#faf6ec'; g.font = '28px "Permanent Marker", cursive'; g.textAlign = 'center';
+        g.fillText('PENALTY SHOOTOUT', 400, 230);
+        g.font = '17px "Permanent Marker", cursive'; g.fillStyle = '#f0b429';
+        g.fillText('5 rounds — you shoot AND you keep', 400, 262);
+        g.fillText('tap to start', 400, 300);
+        g.textAlign = 'left';
+      }
+    }
+    function draw() {
+      g.clearRect(0, 0, W, H);
+      drawStadium(); drawGoal(); drawZones(); drawKeeper(); drawShooter(); drawAim(); drawBall();
+      particles.forEach(p => {
+        g.globalAlpha = Math.max(0, p.life);
+        g.save(); g.translate(p.x, p.y); g.rotate(p.rot);
+        g.fillStyle = p.color; g.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        g.restore();
+      });
+      g.globalAlpha = 1;
+      drawHUD();
     }
     function loop() { if (!running) return; step(); draw(); raf = requestAnimationFrame(loop); }
     let aimDrag = null;
     cv.addEventListener('pointerdown', e => {
       const r = cv.getBoundingClientRect();
       const x = (e.clientX - r.left) * W / r.width, y = (e.clientY - r.top) * H / r.height;
-      if (phase === 'over') { reset(); return; }
-      if (phase === 'aim') { aimDrag = { x, y }; aim = { x, y }; cv.setPointerCapture(e.pointerId); }
+      if (phase === 'intro') { msgT = 0; beginRound(); return; }
+      if (phase === 'over') { reset(); msgT = 0; beginRound(); return; }
+      if (phase === 'you-aim') { aimDrag = { x, y }; aim = { x, y }; cv.setPointerCapture(e.pointerId); }
+      if (phase === 'ai-windup' || phase === 'ai-fly') {
+        if (x > GX1 - 20 && x < GX2 + 20 && y > GT - 20 && y < GY + 20) {
+          yourDive = zoneOf(x, y);
+        }
+      }
     });
     cv.addEventListener('pointermove', e => {
       if (!aimDrag) return;
@@ -2917,79 +3314,250 @@
     };
   })();
 
-  // ===== game 3: striker test =====
+  // ===== game 3: striker test (octagon + levels) =====
   const Striker = (function(){
     const cv = document.getElementById('strikerCanvas');
     if (!cv) return { start(){}, stop(){} };
     const g = cv.getContext('2d');
     const W = 800, H = 500;
     let raf = null, running = false;
-    let pad, timeLeft, hits, misses, combo, bestCombo, times, over;
+    let level, pad, timeLeft, hits, hitsNeeded, combo, bestCombo, times, phase, t, crowd, flashes;
+    const LEVELS = [
+      { name: 'GYM SESSION',      hits: 10, time: 30, life: 1.25, size: 42, gold: false, moving: false, black: false },
+      { name: 'AMATEUR NIGHT',   hits: 12, time: 28, life: 1.05, size: 38, gold: true,  moving: false, black: false },
+      { name: 'PRO CARD',        hits: 14, time: 26, life: .9,  size: 34, gold: true,  moving: false, black: false },
+      { name: 'CONTENDER',       hits: 16, time: 24, life: .78, size: 30, gold: true,  moving: true,  black: false },
+      { name: 'TITLE FIGHT',     hits: 18, time: 22, life: .66, size: 27, gold: true,  moving: true,  black: true }
+    ];
+    function makeCrowd() {
+      crowd = [];
+      for (let i = 0; i < 90; i++) {
+        crowd.push({
+          x: Math.random() * W, y: Math.random() < .5 ? Math.random() * 60 : H - Math.random() * 55,
+          r: 3 + Math.random() * 3,
+          c: ['#2d2438', '#3a2d4a', '#24303d', '#3d2d2d'][Math.floor(Math.random() * 4)],
+          ph: Math.random() * 7
+        });
+      }
+      flashes = [];
+    }
     function spawn() {
-      pad = { x: 80 + Math.random() * (W - 160), y: 90 + Math.random() * (H - 190), r: 34, life: 1, born: performance.now() };
+      const L = LEVELS[level];
+      const black = L.black && Math.random() < .18;
+      const gold = !black && L.gold && Math.random() < .15;
+      pad = {
+        x: 120 + Math.random() * (W - 240), y: 110 + Math.random() * (H - 230),
+        r: L.size, life: 1, born: performance.now(), black, gold,
+        vx: L.moving && !black ? (Math.random() - .5) * 2.4 : 0,
+        vy: L.moving && !black ? (Math.random() - .5) * 1.8 : 0
+      };
     }
     function reset() {
-      timeLeft = 30; hits = 0; misses = 0; combo = 0; bestCombo = 0; times = []; over = false;
+      level = 0; hits = 0; combo = 0; bestCombo = 0; times = []; t = 0;
+      phase = 'intro';
+      makeCrowd();
+      startLevel();
+    }
+    function startLevel() {
+      const L = LEVELS[level];
+      timeLeft = L.time; hits = 0; combo = 0; times = [];
+      phase = 'go'; phaseT = 60;
       spawn();
     }
+    let phaseT = 0;
     function step() {
-      if (over) return;
-      pad.life -= .012;
-      if (pad.life <= 0) { misses++; combo = 0; spawn(); }
+      t++;
+      if (Math.random() < .03) flashes.push({ x: Math.random() * W, y: Math.random() * 60, life: 1 });
+      flashes.forEach(f => f.life -= .08);
+      flashes = flashes.filter(f => f.life > 0);
+      if (phase === 'intro' || phase === 'levelup' || phase === 'champion' || phase === 'failed') {
+        phaseT--;
+        return;
+      }
+      if (phase === 'go') { phaseT--; if (phaseT <= 0) phase = 'play'; return; }
+      // play phase
+      timeLeft -= 1 / 60;
+      const L = LEVELS[level];
+      pad.life -= 1 / 60 / L.life;
+      if (L.moving && !pad.black) {
+        pad.x += pad.vx; pad.y += pad.vy;
+        if (pad.x < 100 || pad.x > W - 100) pad.vx *= -1;
+        if (pad.y < 100 || pad.y > H - 120) pad.vy *= -1;
+      }
+      if (pad.life <= 0) { combo = 0; spawn(); }
+      if (timeLeft <= 0) {
+        if (hits >= L.hits) {
+          if (level >= LEVELS.length - 1) { phase = 'champion'; phaseT = 99999; earnStamp('ko'); }
+          else { level++; phase = 'levelup'; phaseT = 120; }
+        } else { phase = 'failed'; phaseT = 99999; }
+      }
     }
-    function draw() {
-      g.clearRect(0, 0, W, H);
-      // octagon
-      g.strokeStyle = '#33302b'; g.lineWidth = 4;
+    function drawArena() {
+      // dark arena
+      g.fillStyle = '#17121f'; g.fillRect(0, 0, W, H);
+      // crowd silhouettes
+      crowd.forEach(p => {
+        const sway = Math.sin(t * .04 + p.ph) * 1.5;
+        g.fillStyle = p.c;
+        g.beginPath(); g.arc(p.x + sway, p.y, p.r, 0, 7); g.fill();
+      });
+      // camera flashes
+      flashes.forEach(f => {
+        g.fillStyle = 'rgba(255,255,255,' + (f.life * .8) + ')';
+        g.beginPath(); g.arc(f.x, f.y, 2.5, 0, 7); g.fill();
+      });
+      // spotlights
+      g.fillStyle = 'rgba(255,250,220,.05)';
+      g.beginPath(); g.moveTo(200, 0); g.lineTo(420, 250); g.lineTo(180, 250); g.closePath(); g.fill();
+      g.beginPath(); g.moveTo(600, 0); g.lineTo(620, 250); g.lineTo(380, 250); g.closePath(); g.fill();
+      // octagon canvas floor
+      const cx = 400, cy = 250, R = 205;
+      g.fillStyle = '#d9c9a7';
       g.beginPath();
-      const cx = 400, cy = 250, R = 210;
+      for (let i = 0; i < 8; i++) {
+        const a = Math.PI / 8 + i * Math.PI / 4;
+        const x = cx + Math.cos(a) * R, y = cy + Math.sin(a) * R;
+        i ? g.lineTo(x, y) : g.moveTo(x, y);
+      }
+      g.closePath(); g.fill();
+      // center logo
+      g.fillStyle = 'rgba(51,48,43,.15)';
+      g.font = 'bold 26px "Permanent Marker", cursive'; g.textAlign = 'center';
+      g.fillText('THE TOWN', cx, cy + 8);
+      g.textAlign = 'left';
+      // octagon fence (chain-link)
+      g.strokeStyle = '#8a8f99'; g.lineWidth = 2.5;
+      g.beginPath();
       for (let i = 0; i < 8; i++) {
         const a = Math.PI / 8 + i * Math.PI / 4;
         const x = cx + Math.cos(a) * R, y = cy + Math.sin(a) * R;
         i ? g.lineTo(x, y) : g.moveTo(x, y);
       }
       g.closePath(); g.stroke();
-      // pad
-      const pr = pad.r * (0.5 + pad.life * 0.5);
-      g.fillStyle = '#ef4444'; g.beginPath(); g.arc(pad.x, pad.y, pr, 0, 7); g.fill();
-      g.strokeStyle = '#33302b'; g.lineWidth = 3; g.stroke();
-      g.fillStyle = '#faf6ec'; g.font = 'bold 16px "Space Grotesk", Arial';
-      g.fillText('HIT', pad.x - 12, pad.y + 5);
-      // hud
-      g.fillStyle = '#33302b'; g.font = '24px "Permanent Marker", cursive';
-      g.fillText('time: ' + Math.ceil(timeLeft), 30, 44);
-      g.fillText('hits: ' + hits, 250, 44);
-      g.fillText('combo: ' + combo, 400, 44);
-      if (combo >= 3) { g.fillStyle = '#c0392b'; g.fillText('x' + combo, 560, 44); }
-      if (over) {
-        g.fillStyle = 'rgba(250,246,236,.9)'; g.fillRect(170, 170, 460, 170);
-        g.strokeStyle = '#c0392b'; g.lineWidth = 3; g.strokeRect(170, 170, 460, 170);
-        g.fillStyle = '#33302b'; g.font = '28px "Permanent Marker", cursive';
-        const l1 = hits + ' hits — best combo x' + bestCombo;
-        g.fillText(l1, 400 - g.measureText(l1).width / 2, 225);
-        const avg = times.length ? (times.reduce((a, b) => a + b, 0) / times.length / 1000).toFixed(2) : '—';
-        g.font = '20px "Permanent Marker", cursive';
-        const l2 = 'avg reaction: ' + avg + 's';
-        g.fillText(l2, 400 - g.measureText(l2).width / 2, 260);
-        g.fillStyle = '#c0392b';
-        const l3 = 'tap anywhere to run it back';
-        g.fillText(l3, 400 - g.measureText(l3).width / 2, 305);
+      // chain-link mesh on the fence (top edge)
+      g.strokeStyle = 'rgba(138,143,153,.4)'; g.lineWidth = 1;
+      for (let i = 0; i < 8; i++) {
+        const a1 = Math.PI / 8 + i * Math.PI / 4, a2 = Math.PI / 8 + (i + 1) * Math.PI / 4;
+        const x1 = cx + Math.cos(a1) * R, y1 = cy + Math.sin(a1) * R;
+        const x2 = cx + Math.cos(a2) * R, y2 = cy + Math.sin(a2) * R;
+        for (let s = 1; s < 6; s++) {
+          const fx = x1 + (x2 - x1) * s / 6, fy = y1 + (y2 - y1) * s / 6;
+          g.beginPath(); g.moveTo(fx - 5, fy - 8); g.lineTo(fx + 5, fy + 8); g.stroke();
+          g.beginPath(); g.moveTo(fx - 5, fy + 8); g.lineTo(fx + 5, fy - 8); g.stroke();
+        }
       }
+      // padded posts
+      for (let i = 0; i < 8; i++) {
+        const a = Math.PI / 8 + i * Math.PI / 4;
+        const x = cx + Math.cos(a) * R, y = cy + Math.sin(a) * R;
+        g.fillStyle = i % 2 ? '#c0392b' : '#1d4ed8';
+        g.beginPath(); g.arc(x, y, 7, 0, 7); g.fill();
+        g.strokeStyle = '#33302b'; g.lineWidth = 2; g.stroke();
+      }
+    }
+    function drawPad() {
+      if (phase !== 'play' && phase !== 'go') return;
+      const pr = pad.r * (.55 + pad.life * .45);
+      const pulse = 1 + Math.sin(t * .15) * .04;
+      g.save();
+      g.translate(pad.x, pad.y);
+      g.scale(pulse, pulse);
+      // coach arm behind pad
+      g.strokeStyle = '#5c4a3a'; g.lineWidth = 8; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(0, pr); g.lineTo(6, pr + 26); g.stroke();
+      // mitt
+      g.fillStyle = pad.black ? '#33302b' : pad.gold ? '#f0b429' : '#ef4444';
+      g.beginPath();
+      g.roundRect ? g.roundRect(-pr, -pr, pr * 2, pr * 2, pr * .35) : g.rect(-pr, -pr, pr * 2, pr * 2);
+      g.fill();
+      g.strokeStyle = '#33302b'; g.lineWidth = 3; g.stroke();
+      // target
+      g.strokeStyle = pad.black ? '#ef4444' : '#faf6ec'; g.lineWidth = 2.5;
+      g.beginPath(); g.arc(0, 0, pr * .55, 0, 7); g.stroke();
+      g.beginPath(); g.moveTo(-pr * .3, -pr * .3); g.lineTo(pr * .3, pr * .3);
+      g.moveTo(pr * .3, -pr * .3); g.lineTo(-pr * .3, pr * .3); g.stroke();
+      g.restore();
+      // life ring
+      g.strokeStyle = pad.black ? 'rgba(239,68,68,.7)' : 'rgba(250,246,236,.6)';
+      g.lineWidth = 3;
+      g.beginPath(); g.arc(pad.x, pad.y, pr + 8, -Math.PI / 2, -Math.PI / 2 + pad.life * Math.PI * 2); g.stroke();
+    }
+    function drawHUD() {
+      const L = LEVELS[level];
+      g.fillStyle = '#faf6ec'; g.font = '22px "Permanent Marker", cursive';
+      g.fillText('LV' + (level + 1) + ' ' + L.name, 24, 40);
+      g.font = '17px "Permanent Marker", cursive';
+      g.fillText('time: ' + Math.ceil(Math.max(0, timeLeft)), 24, 66);
+      // hits progress bar
+      g.fillStyle = 'rgba(250,246,236,.25)'; g.fillRect(24, 78, 160, 10);
+      g.fillStyle = '#4ade80'; g.fillRect(24, 78, 160 * Math.min(1, hits / L.hits), 10);
+      g.strokeStyle = '#faf6ec'; g.lineWidth = 1.5; g.strokeRect(24, 78, 160, 10);
+      g.fillStyle = '#faf6ec';
+      g.fillText('hits: ' + hits + '/' + L.hits, 200, 88);
+      if (combo >= 2) { g.fillStyle = '#f0b429'; g.fillText('combo x' + combo, 330, 66); }
+      if (phase === 'go') {
+        g.fillStyle = '#faf6ec'; g.font = '40px "Permanent Marker", cursive'; g.textAlign = 'center';
+        g.fillText('LEVEL ' + (level + 1), 400, 240);
+        g.font = '22px "Permanent Marker", cursive'; g.fillStyle = '#f0b429';
+        g.fillText(L.name, 400, 275);
+        g.textAlign = 'left';
+      }
+      if (phase === 'levelup') {
+        g.fillStyle = 'rgba(23,18,31,.85)'; g.fillRect(200, 190, 400, 120);
+        g.strokeStyle = '#4ade80'; g.lineWidth = 3; g.strokeRect(200, 190, 400, 120);
+        g.fillStyle = '#4ade80'; g.font = '32px "Permanent Marker", cursive'; g.textAlign = 'center';
+        g.fillText('LEVEL BEATEN', 400, 240);
+        g.fillStyle = '#faf6ec'; g.font = '18px "Permanent Marker", cursive';
+        const avg = times.length ? (times.reduce((a, b) => a + b, 0) / times.length / 1000).toFixed(2) : '—';
+        g.fillText('avg reaction ' + avg + 's — next: ' + LEVELS[level + 1].name, 400, 280);
+        g.textAlign = 'left';
+      }
+      if (phase === 'champion') {
+        g.fillStyle = 'rgba(23,18,31,.9)'; g.fillRect(150, 150, 500, 200);
+        g.strokeStyle = '#f0b429'; g.lineWidth = 4; g.strokeRect(150, 150, 500, 200);
+        g.fillStyle = '#f0b429'; g.font = '44px "Permanent Marker", cursive'; g.textAlign = 'center';
+        g.fillText('CHAMPION', 400, 210);
+        g.fillStyle = '#faf6ec'; g.font = '19px "Permanent Marker", cursive';
+        g.fillText('you went through all five levels', 400, 250);
+        // belt doodle
+        g.fillStyle = '#f0b429'; g.fillRect(340, 270, 120, 16);
+        g.fillStyle = '#92400e'; g.fillRect(370, 266, 60, 24);
+        g.fillStyle = '#f0b429'; g.font = '15px "Permanent Marker", cursive';
+        g.fillText('tap to run it back', 400, 325);
+        g.textAlign = 'left';
+      }
+      if (phase === 'failed') {
+        g.fillStyle = 'rgba(23,18,31,.85)'; g.fillRect(200, 190, 400, 120);
+        g.strokeStyle = '#ef4444'; g.lineWidth = 3; g.strokeRect(200, 190, 400, 120);
+        g.fillStyle = '#ef4444'; g.font = '32px "Permanent Marker", cursive'; g.textAlign = 'center';
+        g.fillText('TIME!', 400, 240);
+        g.fillStyle = '#faf6ec'; g.font = '18px "Permanent Marker", cursive';
+        g.fillText(hits + '/' + LEVELS[level].hits + ' hits — tap to retry ' + LEVELS[level].name, 400, 280);
+        g.textAlign = 'left';
+      }
+    }
+    function draw() {
+      g.clearRect(0, 0, W, H);
+      drawArena(); drawPad(); drawHUD();
     }
     let lastT = performance.now();
     function loop(now) {
       if (!running) return;
       const dt = (now - lastT) / 1000; lastT = now;
-      if (!over) { timeLeft -= dt; if (timeLeft <= 0) { over = true; if (hits >= 15) earnStamp('ko'); } }
+      if (phase === 'play') { timeLeft -= dt; }
       step(); draw();
       raf = requestAnimationFrame(loop);
     }
     cv.addEventListener('pointerdown', e => {
-      if (over) { reset(); return; }
+      if (phase === 'champion' || phase === 'failed') { reset(); return; }
+      if (phase === 'levelup' && phaseT <= 0) { startLevel(); return; }
+      if (phase !== 'play') return;
       const r = cv.getBoundingClientRect();
       const x = (e.clientX - r.left) * W / r.width, y = (e.clientY - r.top) * H / r.height;
-      if (Math.hypot(x - pad.x, y - pad.y) < pad.r + 12) {
-        hits++; combo++; bestCombo = Math.max(bestCombo, combo);
+      if (Math.hypot(x - pad.x, y - pad.y) < pad.r + 14) {
+        if (pad.black) { combo = 0; timeLeft = Math.max(0, timeLeft - 1); spawn(); return; }
+        const gained = pad.gold ? 2 : 1;
+        hits += gained; combo++; bestCombo = Math.max(bestCombo, combo);
         times.push(performance.now() - pad.born);
         spawn();
       } else { combo = 0; }
@@ -3196,8 +3764,8 @@
       if (car.onGround) { car.vy = -13.5; car.onGround = false; car.tilt = -.12; }
     }
     function step() {
-      t++; steps++;
       if (over) { overT++; return; }
+      t++; steps++;
       speed = Math.min(13, 6 + steps * .0012);
       // parallax offsets
       bgHills += speed * .15; bgCity += speed * .3; bgMid += speed * .6; roadDash += speed;
@@ -3685,7 +4253,7 @@
     }
   })();
 
-  const phrases = ['engineering intern','East Oakland raised','football head'];
+  const phrases = ['engineering intern','creator','East Oakland raised','football head'];
   const typedEl = document.getElementById('typed-text');
   if (reduced) {
     typedEl.textContent = phrases[0];
