@@ -317,6 +317,8 @@
       box-shadow:0 4px 16px rgba(80,60,30,.15); opacity:1; }
     footer.slide .end-card p { margin:0 0 6px; font-size:22px; }
     footer.slide .end-card .signbox { margin-top:8px; }
+    footer.slide .stamp-progress { font-family:'Caveat', cursive; font-size:17px; color:#9ca3af; margin-top:10px; }
+    footer.slide .stamp-progress b { color:var(--accent); font-weight:600; }
     footer.slide .stamps { position:relative; z-index:2; opacity:1; }
     footer.slide .skyline { opacity:.45; }
 
@@ -1175,6 +1177,54 @@
             <rect x="-8" y="-8" width="8" height="8" fill="#f0b429" stroke="#33302b" stroke-width="1"/>
             <rect x="2" y="-8" width="8" height="8" fill="#4ade80" stroke="#33302b" stroke-width="1"/>
           </g>
+          <!-- ===== BART LINES (accurate) ===== -->
+          <!-- Richmond line: Richmond -> Berkeley -> MacArthur -> 19th St -> 12th St -> Lake Merritt -> Fruitvale -> Coliseum -> OAK airport -->
+          <g fill="none" stroke="#1d4ed8" stroke-width="2.5" stroke-dasharray="3 4" opacity=".75">
+            <path d="M 590 195
+                     C 592 225, 596 255, 600 285
+                     C 604 315, 608 335, 612 355
+                     C 616 375, 622 395, 630 415
+                     C 638 435, 644 455, 648 475
+                     C 651 490, 652 505, 650 520"/>
+            <!-- Transbay tube: SF Embarcadero under the bay to West Oakland -->
+            <path d="M 330 345
+                     C 360 352, 400 356, 440 358
+                     C 480 360, 510 358, 540 356" opacity=".55"/>
+            <!-- airport connector from Coliseum -->
+            <path d="M 650 520 C 655 535, 660 550, 662 565" opacity=".6"/>
+          </g>
+          <!-- BART stations -->
+          <g fill="#1d4ed8">
+            <circle cx="590" cy="195" r="4" opacity=".85"/>
+            <circle cx="600" cy="285" r="4" opacity=".85"/>
+            <circle cx="612" cy="355" r="4" opacity=".85"/>
+            <circle cx="622" cy="390" r="4" opacity=".85"/>
+            <circle cx="632" cy="415" r="4" opacity=".85"/>
+            <circle cx="640" cy="440" r="4" opacity=".85"/>
+            <circle cx="648" cy="475" r="4" opacity=".85"/>
+            <circle cx="650" cy="520" r="4" opacity=".85"/>
+            <circle cx="330" cy="345" r="4" opacity=".85"/>
+          </g>
+          <text x="598" y="185" font-family="Caveat, cursive" font-size="12" fill="#1d4ed8" opacity=".7">Richmond</text>
+          <text x="606" y="278" font-family="Caveat, cursive" font-size="11" fill="#1d4ed8" opacity=".65">Downtown Berkeley</text>
+          <text x="626" y="382" font-family="Caveat, cursive" font-size="11" fill="#1d4ed8" opacity=".65">12th St</text>
+          <text x="648" y="435" font-family="Caveat, cursive" font-size="11" fill="#1d4ed8" opacity=".65">Fruitvale</text>
+          <text x="658" y="522" font-family="Caveat, cursive" font-size="11" fill="#1d4ed8" opacity=".65">Coliseum</text>
+          <text x="335" y="338" font-family="Caveat, cursive" font-size="11" fill="#1d4ed8" opacity=".6">Embarcadero</text>
+          <!-- ===== THE COLISEUM (real position: south Oakland near 880 and BART) ===== -->
+          <g transform="translate(640,480)">
+            <ellipse cx="0" cy="0" rx="30" ry="19" fill="none" stroke="#33302b" stroke-width="2.5"/>
+            <path d="M-21 -7 Q0 -17 21 -7" stroke="#33302b" stroke-width="2" fill="none"/>
+            <path d="M-15 5 Q0 -3 15 5" stroke="#33302b" stroke-width="1.5" fill="none"/>
+            <path d="M-8 12 Q0 8 8 12" stroke="#33302b" stroke-width="1.5" fill="none"/>
+            <!-- the adjacent arena (Oracle) -->
+            <circle cx="42" cy="10" r="11" fill="none" stroke="#33302b" stroke-width="2"/>
+            <!-- parking lot dots -->
+            <g fill="#9ca3af" opacity=".5">
+              <circle cx="-26" cy="16" r="1.5"/><circle cx="-16" cy="20" r="1.5"/><circle cx="-4" cy="22" r="1.5"/>
+              <circle cx="10" cy="22" r="1.5"/><circle cx="24" cy="20" r="1.5"/><circle cx="36" cy="24" r="1.5"/>
+            </g>
+          </g>
           <!-- ===== LABELS ===== -->
           <text x="40" y="480" font-family="Permanent Marker, cursive" font-size="22" fill="#5b8fa8" transform="rotate(-80 40 480)" opacity=".55">PACIFIC</text>
           <text x="440" y="200" font-family="Permanent Marker, cursive" font-size="18" fill="#5b8fa8" transform="rotate(-10 440 200)" opacity=".5">THE BAY</text>
@@ -1223,7 +1273,6 @@
       <div class="map-legend">
         <span><i style="background:var(--accent)"></i> landmark</span>
         <span><i style="background:#b45309"></i> home</span>
-        <span><i style="background:#c0392b; border-radius:2px; height:3px; width:18px;"></i> freeway</span>
         <span><i style="background:#1d4ed8; border-radius:2px; height:3px; width:18px;"></i> BART</span>
       </div>
       <div class="map-progress" id="mapProgress"></div>
@@ -1775,8 +1824,8 @@
         <input id="signInput" maxlength="24" placeholder="your name" autocomplete="off">
         <div id="signatures"></div>
       </div>
+      <div class="stamp-progress" id="stampProgress"></div>
     </div>
-    <div class="stamps" id="stamps"></div>
     <div class="skyline" aria-hidden="true"></div>
       </div>
     </div>
@@ -2368,9 +2417,12 @@
     }
   }
   function renderStamps() {
+    const st = getStamps();
+    // compact progress line on the end page
+    const prog = document.getElementById('stampProgress');
+    if (prog) prog.innerHTML = 'stamps found: <b>' + st.length + ' / ' + Object.keys(STAMPS).length + '</b>';
     const box = document.getElementById('stamps');
     if (!box) return;
-    const st = getStamps();
     box.innerHTML = '';
     Object.keys(STAMPS).forEach(id => {
       const def = STAMPS[id];
@@ -3798,7 +3850,7 @@
       title: 'Fruitvale',
       text: 'The heart of the Town\u2019s Latino side. Murals on every wall, the best tacos, and the D\u00eda de los Muertos festival that takes over International Blvd.',
       doodle: '<svg class="doodle" viewBox="0 0 240 86"><rect x="55" y="20" width="130" height="50" fill="#f5eeda" stroke="#33302b" stroke-width="2.5"/><path d="M70 55 q10 -25 20 0 q10 -25 20 0 q10 -25 20 0 q10 -25 20 0 q10 -25 20 0" stroke="#d9559c" stroke-width="4" fill="none"/><path d="M65 30 h110" stroke="#38bdf8" stroke-width="3"/><circle cx="200" cy="35" r="8" fill="#f0b429" stroke="#92400e" stroke-width="2"/><path d="M200 27 v-6 M208 35 h6 M200 43 v6 M192 35 h-6" stroke="#92400e" stroke-width="2"/></svg>' },
-    coliseum: { x: 760, y: 520, label: 'The Coliseum',
+    coliseum: { x: 640, y: 480, label: 'The Coliseum',
       title: 'The Coliseum',
       text: 'Raiders, A\u2019s, and the Warriors\u2019 old house. The Black Hole lived here. It will always just be the Coliseum.',
       doodle: '<svg class="doodle" viewBox="0 0 240 86"><ellipse cx="120" cy="55" rx="75" ry="22" fill="none" stroke="#33302b" stroke-width="2.5"/><path d="M60 40 Q120 20 180 40" stroke="#33302b" stroke-width="2.5" fill="none"/><path d="M75 62 Q120 48 165 62" stroke="#33302b" stroke-width="2" fill="none"/><g stroke="#33302b" stroke-width="2"><path d="M95 70 L95 78 M120 72 L120 82 M145 70 L145 78"/></g><path d="M50 30 l-8 -12 M190 30 l8 -12" stroke="#33302b" stroke-width="2"/><circle cx="120" cy="30" r="6" fill="#33302b"/></svg>' },
